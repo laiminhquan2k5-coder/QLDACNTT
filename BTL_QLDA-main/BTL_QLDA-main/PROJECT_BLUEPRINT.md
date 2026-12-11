@@ -18,11 +18,11 @@
 ## 2. PHÂN QUYỀN & CHỨC NĂNG THEO 4 VAI TRÒ
 Hệ thống phục vụ **4 nhóm đối tượng** đúng theo cấu trúc tài khoản và phân quyền trong mã nguồn thực tế:
 
-Khách hàng: đăng nhập qua ngân hàng; chọn loại hồ sơ và nhập thông tin cơ bản; nhập thông tin khoản vay; nhập thông tin tài sản bảo đảm; nhập thông tin năng lực tài chính; theo dõi trạng thái hồ sơ; xem thông báo; gửi câu hỏi và xem phản hồi.
+Khách hàng: đăng nhập qua ngân hàng; chọn loại hồ sơ và nhập thông tin cơ bản; nhập thông tin khoản vay; nhập thông tin tài sản bảo đảm; nhập thông tin năng lực tài chính; theo dõi trạng thái hồ sơ; gửi câu hỏi và xem phản hồi.
 
-Nhân viên thẩm định hồ sơ: đăng nhập; hỗ trợ nhập thông tin hồ sơ; theo dõi hồ sơ; quản lý trạng thái hồ sơ; kiểm tra tính đầy đủ của hồ sơ; đánh giá pháp lý tài sản bảo đảm; đánh giá năng lực tài chính; ghi nhận kết quả thẩm định; yêu cầu bổ sung hồ sơ; tiếp nhận và trả lời câu hỏi; xem thông báo.
+Nhân viên thẩm định hồ sơ: đăng nhập; hỗ trợ nhập thông tin hồ sơ; theo dõi hồ sơ; quản lý trạng thái hồ sơ; kiểm tra tính đầy đủ của hồ sơ; đánh giá pháp lý tài sản bảo đảm; đánh giá năng lực tài chính; ghi nhận kết quả thẩm định; yêu cầu bổ sung hồ sơ; tiếp nhận và trả lời câu hỏi.
 
-Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt sơ bộ; quản lý và phân quyền người dùng; quản lý loại hồ sơ; quản lý checklist hồ sơ; quản lý tiêu chí đánh giá; xem báo cáo và thông báo.
+Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt sơ bộ; quản lý và phân quyền người dùng; quản lý loại hồ sơ; quản lý checklist hồ sơ; quản lý tiêu chí đánh giá; xem báo cáo.
 
 *(Quy định phân quyền chi tiết cho từng thao tác/API tham chiếu trực tiếp theo mã nguồn và sẽ tiếp tục chuẩn hóa trong quá trình nghiệm thu).*
 
@@ -34,7 +34,6 @@ Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt
 * **Xác thực & Phiên làm việc (`/api/login`, `/api/me`):** Đăng nhập cho 4 vai trò (có nút điền sẵn tài khoản demo trên môi trường local), quản lý phiên bằng cookie `HttpOnly` (`SameSite=Strict`) và cơ chế khóa phiên khi đăng nhập sai.
 * **Quản lý & Tiền thẩm định hồ sơ vay mua nhà (`/api/applications`):** Tạo/lưu nháp/nộp hồ sơ, kiểm tra quyền sở hữu, xử lý tranh chấp tiếp nhận hồ sơ, yêu cầu và tiếp nhận bổ sung hồ sơ, tính chỉ số tài chính bằng số thập phân chính xác (`finance.mjs`) và phát hành báo cáo PDF (`applications.mjs`).
 * **Phiếu hỗ trợ QHKH & Chuyển tiếp nội bộ (`/api/support`):** Tiếp nhận câu hỏi khách hàng, trao đổi công khai/nội bộ, chuyển tiếp nội bộ và lưu vết lịch sử xử lý (`support.mjs`).
-* **Thông báo (`/api/notifications`):** Ghi nhận và hiển thị thông báo cập nhật trạng thái hồ sơ, bổ sung giấy tờ và phản hồi hỗ trợ.
 * **Quản trị hệ thống (`/api/admin`):** Quản lý tài khoản, thống kê số lượng hồ sơ theo trạng thái, cập nhật bộ tiêu chí/ngưỡng đánh giá có phiên bản và theo dõi nhật ký thao tác.
 
 ### 3.2. Dữ liệu mô phỏng & Kiểm thử hiện có
@@ -52,7 +51,7 @@ Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt
 
 ## 4. KIẾN TRÚC & CÔNG NGHỆ THỰC TẾ (TECH STACK)
 * **Môi trường chạy & Backend:** Node.js `>= 22.13` (ES Modules `.mjs`), máy chủ HTTP nội bộ trên `127.0.0.1` (`server.mjs`) kết hợp các module nghiệp vụ tách biệt:
-  * `server.mjs`: phục vụ giao diện, xác thực, thông báo và quản trị.
+  * `server.mjs`: phục vụ giao diện, xác thực và quản trị.
   * `applications.mjs`: xử lý luồng hồ sơ và xuất PDF.
   * `finance.mjs`: tính các chỉ số tài chính bằng số thập phân.
   * `support.mjs`: xử lý phiếu hỗ trợ QHKH và chuyển tiếp nội bộ.
@@ -61,7 +60,7 @@ Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt
 * **Cơ sở dữ liệu:** SQLite cục bộ (`node:sqlite`, file mặc định `data/housing.sqlite`), khởi tạo qua `schema.sql` và các bảng hỗ trợ trong `support.mjs`.
 * **Thư viện hỗ trợ:** `decimal.js` (tính toán tài chính chính xác), `pdfkit` & `dejavu-fonts-ttf` (sinh báo cáo PDF tiếng Việt).
 * **Kiểm thử:** Node.js Test Runner (`housing.test.mjs`) và Playwright Chromium (`browser.test.mjs`).
-* **Các nhóm API chính:** `/api/login`, `/api/me`, `/api/applications`, `/api/support`, `/api/notifications`, `/api/admin`.
+* **Các nhóm API chính:** `/api/login`, `/api/me`, `/api/applications`, `/api/support`, `/api/admin`.
 
 *(Ghi chú: Hướng chuyển đổi sang PostgreSQL/Supabase, RLS và lưu trữ tệp tách biệt chỉ mang tính định hướng mở rộng sau giai đoạn bài tập lớn nếu triển khai thực tế).*
 

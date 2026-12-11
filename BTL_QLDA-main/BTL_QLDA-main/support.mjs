@@ -243,7 +243,7 @@ function externalId(value, label, fail) {
 const ok = { ok: true };
 
 function mutate(ctx, actor, id, action, input, at) {
-  const { db, fail, audit, notify } = ctx;
+  const { db, fail, audit } = ctx;
   const isCustomer = actor.role === CUSTOMER;
   const isHandler = actor.role === APPRAISER;
   const forbidden = () => fail(403, 'Không có quyền thực hiện thao tác này.');
@@ -252,16 +252,6 @@ function mutate(ctx, actor, id, action, input, at) {
   const notFound = () => fail(404, 'Không tìm thấy yêu cầu hỗ trợ.');
   const field = (value, label, max = 5000, optional = false) => text(value, label, max, fail, optional);
   const ticketResult = ticketId => ({ ticket: projectTicket(db.prepare(`${ticketQuery} WHERE t.id = ?`).get(ticketId), isCustomer) });
-  const notice = (to, title, message, link = '/support') => {
-    if (to != null && db.prepare('SELECT 1 FROM users WHERE id = ? AND active = 1').get(to)) {
-      notify(to, title, message, typeof link === 'number' ? `/support/${link}` : link);
-    }
-  };
-  const queueNotice = () => {
-    for (const handler of db.prepare(`SELECT id FROM users u WHERE role = 'APPRAISER' AND active = 1 AND ${grantedSql('SUPPORT_HANDLE')}`).all()) {
-      notice(handler.id, 'Hàng đợi hỗ trợ', 'Có yêu cầu hỗ trợ đang chờ tiếp nhận.');
-    }
-  };
   const log = (event, ticketId) => audit(actor.id, `SUPPORT_${event}`, `support:${ticketId}`);
 
   if (action === 'create') {
@@ -283,14 +273,7 @@ function mutate(ctx, actor, id, action, input, at) {
     }
     const ticketId = createTicket(db, actor.id, subject, category, body, app?.id ?? null, key, at);
     log('CREATED', ticketId);
-    const reviewer = assignToReviewer(db, findTicket(db, ticketId), at);
-    if (reviewer === null) {
-      notice(actor.id, 'Đã gửi yêu cầu hỗ trợ', 'Yêu cầu của bạn đang chờ tiếp nhận.', ticketId);
-      queueNotice();
-    } else {
-      notice(actor.id, 'Đã gửi yêu cầu hỗ trợ', 'Nhân viên đang thẩm định hồ sơ của bạn sẽ trả lời yêu cầu này.', ticketId);
-      notice(reviewer, 'Yêu cầu hỗ trợ mới', 'Khách hàng có hồ sơ bạn đang thẩm định vừa gửi câu hỏi.', ticketId);
-    }
+    assignToReviewer(db, findTicket(db, ticketId), at);
     return ticketResult(ticketId);
   }
 
@@ -309,10 +292,6 @@ function mutate(ctx, actor, id, action, input, at) {
     if (forward.status !== 'PENDING' || ticket.status !== 'FORWARDED') conflict();
     closeForward(db, ticket, id, actor.id, response, reason, at);
     log(respond ? 'FORWARD_REPLIED' : 'FORWARD_CANCELLED', ticket.id);
-    if (respond) notice(ticket.assignee_id, 'Có phản hồi nội bộ', 'Một lượt chuyển tiếp đã được phản hồi.', ticket.id);
-    else if (eligibleReceiver(db, forward.receiver_id)) {
-      notice(forward.receiver_id, 'Đã hủy chuyển tiếp', 'Một lượt chuyển tiếp đã được hủy.', `/forwarded/${id}`);
-    }
     return ok;
   }
 
@@ -327,7 +306,6 @@ function mutate(ctx, actor, id, action, input, at) {
     if (!result.changes) conflict();
     addHistory(db, ticket, actor.id, 'CLAIMED', at, { status: 'IN_PROGRESS', assignee: actor.id });
     log('CLAIMED', id);
-    notice(ticket.customer_id, 'Yêu cầu đã được tiếp nhận', 'Nhân viên thẩm định đang xử lý yêu cầu của bạn.', id);
     return ticketResult(id);
   }
 
@@ -355,7 +333,6 @@ function mutate(ctx, actor, id, action, input, at) {
       const event = visibility === 'INTERNAL' ? 'NOTE' : 'REPLIED';
       addHistory(db, ticket, actor.id, event, at, { status, visibility });
       log(event, id);
-      if (visibility === 'PUBLIC') notice(isCustomer ? ticket.assignee_id : ticket.customer_id, 'Tin nhắn hỗ trợ mới', 'Yêu cầu hỗ trợ có tin nhắn mới.', id);
       return ok;
     }
     case 'wait': {
@@ -366,7 +343,6 @@ function mutate(ctx, actor, id, action, input, at) {
       setState(db, ticket, 'WAITING_CUSTOMER');
       addHistory(db, ticket, actor.id, 'WAITING', at, { status: 'WAITING_CUSTOMER' });
       log('WAITING', id);
-      notice(ticket.customer_id, 'Đang chờ phản hồi', 'Vui lòng kiểm tra yêu cầu hỗ trợ của bạn.', id);
       return ticketResult(id);
     }
     case 'forward': {
@@ -388,7 +364,6 @@ function mutate(ctx, actor, id, action, input, at) {
       setState(db, ticket, 'FORWARDED');
       addHistory(db, ticket, actor.id, 'FORWARDED', at, { status: 'FORWARDED', visibility: 'INTERNAL' });
       log('FORWARDED', id);
-      notice(receiver.id, 'Yêu cầu chuyển tiếp mới', 'Có một lượt chuyển tiếp hỗ trợ gửi đến bạn.', `/forwarded/${forwardId}`);
       return ticketResult(id);
     }
     case 'resolve': {
@@ -399,7 +374,6 @@ function mutate(ctx, actor, id, action, input, at) {
       setState(db, ticket, 'RESOLVED');
       addHistory(db, ticket, actor.id, 'RESOLVED', at, { status: 'RESOLVED', reason });
       log('RESOLVED', id);
-      notice(ticket.customer_id, 'Yêu cầu đã được giải quyết', 'Bạn có thể mở lại yêu cầu nếu vẫn cần hỗ trợ.', id);
       return ticketResult(id);
     }
     case 'reopen': {
@@ -410,8 +384,6 @@ function mutate(ctx, actor, id, action, input, at) {
       setState(db, ticket, status, assignee);
       addHistory(db, ticket, actor.id, 'REOPENED', at, { status, assignee, reason });
       log('REOPENED', id);
-      if (assignee === null) queueNotice();
-      else notice(assignee, 'Yêu cầu đã được mở lại', 'Khách hàng đã mở lại một yêu cầu hỗ trợ.', id);
       return ticketResult(id);
     }
   }
@@ -465,7 +437,7 @@ export function seedSupport(db) {
     ['STATUS', 'Nhận thông báo cập nhật', 'wait'],
     ['TECHNICAL', 'Trang cập nhật bị gián đoạn', 'technical'],
   ];
-  const ctx = { db, fail(status, message) { throw new Error(`${status}: ${message}`); }, notify() {}, audit() {} };
+  const ctx = { db, fail(status, message) { throw new Error(`${status}: ${message}`); }, audit() {} };
   db.exec('SAVEPOINT support_seed');
   try {
     for (const [i, [category, subject, flow]] of examples.entries()) {

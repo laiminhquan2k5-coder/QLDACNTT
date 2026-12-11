@@ -176,8 +176,8 @@ test('appraiser area scoring, supplement deadline and admin read-only access',as
   assert.equal((await admin(`${a}/claim`,'POST',{})).status,403);
 });
 
-test('admin manages loan types, checklist, staff roles and criteria; users change passwords',async t=>{
-  const {login,call}=await start(t);
+test('admin manages loan types, checklist, staff roles and criteria',async t=>{
+  const {login}=await start(t);
   const admin=await login('admin01'), customer=await login('customer01'), appraiser=await login('appraisal01');
   const overview=(await admin('/api/admin')).data;
   const users=Object.fromEntries(overview.users.map(u=>[u.username,u]));
@@ -208,10 +208,6 @@ test('admin manages loan types, checklist, staff roles and criteria; users chang
   assert.equal((await admin('/api/admin/criteria','POST',{...base,ageMax:'abc'})).status,400);
   const saved=await admin('/api/admin/criteria','POST',{...base,dsrEnabled:true,dsr:70,ageMax:70});
   assert.equal(saved.data.criteria.dsr,70);assert.equal(saved.data.criteria.version,3);
-  assert.equal((await customer('/api/me/password','POST',{current:'sai-mat-khau-01',next:'MatKhauMoi!2026'})).status,400);
-  assert.equal((await customer('/api/me/password','POST',{current:'HousingDemo!2026',next:'MatKhauMoi!2026'})).status,200);
-  assert.equal((await call('/api/login',{method:'POST',input:{username:'customer01',password:'HousingDemo!2026'}})).status,401);
-  assert.equal((await call('/api/login',{method:'POST',input:{username:'customer01',password:'MatKhauMoi!2026'}})).status,200);
 });
 
 test('permission matrix changes what each role may do, within its data scope',async t=>{

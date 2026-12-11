@@ -347,7 +347,7 @@ module.exports = {
         ['Khách hàng', 'Chọn thẻ Kiểm tra và nộp'],
         ['Hệ thống', 'Hiển thị tóm tắt hồ sơ và số giấy tờ bắt buộc đã tải'],
         ['Khách hàng', 'Click button Nộp hồ sơ và xác nhận "Nộp hồ sơ để hệ thống đánh giá sơ bộ?"'],
-        ['Hệ thống', 'Kiểm tra tính đầy đủ, chụp hồ sơ, tính chỉ số, cập nhật trạng thái theo kết quả, gửi thông báo "Đã có kết quả sơ bộ" và hiển thị "Đã nộp hồ sơ."'],
+        ['Hệ thống', 'Kiểm tra tính đầy đủ, chụp hồ sơ, tính chỉ số, cập nhật trạng thái theo kết quả và hiển thị "Đã nộp hồ sơ."'],
       ],
       alt: [['3a', 'Khách hàng', 'Click button Kiểm tra hồ sơ để xem danh sách mục còn thiếu mà chưa nộp']],
       fail: [
@@ -433,9 +433,9 @@ module.exports = {
       key: 'resubmit', title: 'Bổ sung hồ sơ theo yêu cầu', req: 'R08',
       actor: 'Khách hàng',
       desc: 'Khách hàng sửa đúng các trường và tải lại đúng các giấy tờ mà nhân viên thẩm định yêu cầu, sau đó nộp bổ sung.',
-      trigger: 'Click thông báo "Hồ sơ cần bổ sung" hoặc mở hồ sơ ở trạng thái Cần bổ sung theo yêu cầu thẩm định',
+      trigger: 'Mở hồ sơ ở trạng thái Cần bổ sung theo yêu cầu thẩm định',
       pre: 'Hồ sơ ở trạng thái Cần bổ sung theo yêu cầu thẩm định',
-      post: 'Hồ sơ chuyển sang trạng thái Đã nộp bổ sung, nhân viên thẩm định nhận thông báo',
+      post: 'Hồ sơ chuyển sang trạng thái Đã nộp bổ sung',
       rules: [
         'Khung "Nội dung cần bổ sung" liệt kê từng mục, lý do và hạn bổ sung nếu có.',
         'Khách hàng chỉ sửa được các trường và giấy tờ có trong yêu cầu, các trường khác bị khóa.',
@@ -446,7 +446,7 @@ module.exports = {
         ['Khách hàng', 'Mở hồ sơ cần bổ sung'],
         ['Hệ thống', 'Hiển thị khung Nội dung cần bổ sung, mỗi mục có link Bổ sung'],
         ['Khách hàng', 'Click Bổ sung ở từng mục, sửa trường hoặc tải lại giấy tờ, sau đó click button Nộp bổ sung và xác nhận'],
-        ['Hệ thống', 'Kiểm tra các mục đã được sửa, chuyển hồ sơ sang Đã nộp bổ sung, thông báo cho nhân viên thẩm định và hiển thị "Đã nộp bổ sung."'],
+        ['Hệ thống', 'Kiểm tra các mục đã được sửa, chuyển hồ sơ sang Đã nộp bổ sung và hiển thị "Đã nộp bổ sung."'],
       ],
       alt: [],
       fail: [
@@ -527,7 +527,7 @@ module.exports = {
       key: 'report', title: 'Xem kết quả tiền thẩm định và tải báo cáo', req: 'R19',
       actor: 'Khách hàng',
       desc: 'Khách hàng xem kết luận của nhân viên thẩm định, hướng dẫn bước tiếp theo và tải báo cáo tiền thẩm định dạng PDF.',
-      trigger: 'Click thông báo "Đã phát hành báo cáo" hoặc button Xem báo cáo của hồ sơ',
+      trigger: 'Click button Xem báo cáo của hồ sơ',
       pre: 'Hồ sơ ở trạng thái Hoàn tất tiền thẩm định',
       post: 'Khách hàng có tệp báo cáo PDF',
       rules: [
@@ -551,9 +551,9 @@ module.exports = {
         F('Hướng dẫn bước tiếp theo', 'Có', 'Panel', 'Không', 'Theo kết luận', 'N/A', 'Bước tiếp theo và danh sách giấy tờ cần mang bản gốc'),
       ],
       guide: {
-        intro: 'Khi nhân viên thẩm định phát hành báo cáo, khách hàng nhận thông báo và tải được báo cáo PDF.',
+        intro: 'Khi nhân viên thẩm định phát hành báo cáo, khách hàng tải được báo cáo PDF ở hồ sơ của mình.',
         steps: [
-          'Bấm "Mở" ở thông báo "Đã phát hành báo cáo", hoặc mở hồ sơ rồi bấm "Xem báo cáo".',
+          'Mở hồ sơ rồi bấm "Xem báo cáo".',
           'Đọc kết luận và khung "Hướng dẫn bước tiếp theo".',
           'Bấm "Tải báo cáo PDF" để lưu báo cáo về máy.',
         ],
@@ -583,7 +583,7 @@ module.exports = {
         ['Khách hàng', 'Click mục Hỗ trợ khách hàng, click button Gửi yêu cầu'],
         ['Hệ thống', 'Hiển thị biểu mẫu Gửi yêu cầu hỗ trợ'],
         ['Khách hàng', 'Nhập chủ đề, chọn nhóm câu hỏi, chọn hồ sơ liên quan nếu có, nhập nội dung và click button Gửi yêu cầu'],
-        ['Hệ thống', 'Tạo yêu cầu, giao cho người xử lý, gửi thông báo "Đã gửi yêu cầu hỗ trợ" và hiển thị "Đã gửi yêu cầu hỗ trợ."'],
+        ['Hệ thống', 'Tạo yêu cầu, giao cho người xử lý và hiển thị "Đã gửi yêu cầu hỗ trợ."'],
       ],
       alt: [['4a', 'Khách hàng', 'Mở yêu cầu đã gửi để nhắn thêm tin hoặc mở lại yêu cầu đã giải quyết kèm lý do']],
       fail: [

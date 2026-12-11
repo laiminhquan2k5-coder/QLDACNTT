@@ -16,7 +16,7 @@ module.exports = {
       desc: 'Nhân viên thẩm định nhận một hồ sơ trong hàng đợi để trở thành người phụ trách hồ sơ đó.',
       trigger: 'Click mục Hàng đợi tiếp nhận trên thanh điều hướng',
       pre: 'Hồ sơ ở trạng thái Chờ tiếp nhận và chưa có người phụ trách',
-      post: 'Hồ sơ chuyển sang Đang thẩm định, gắn với nhân viên tiếp nhận, khách hàng nhận thông báo',
+      post: 'Hồ sơ chuyển sang Đang thẩm định, gắn với nhân viên tiếp nhận',
       rules: [
         'Hàng đợi chỉ gồm hồ sơ khách hàng đã xác nhận tiếp tục sau khi đạt tiêu chí sơ bộ.',
         'Mỗi hồ sơ chỉ có một người phụ trách. Nếu hai nhân viên cùng bấm tiếp nhận, chỉ người bấm trước thành công.',
@@ -27,7 +27,7 @@ module.exports = {
         [A, 'Click mục Hàng đợi tiếp nhận'],
         ['Hệ thống', 'Hiển thị danh sách hồ sơ Chờ tiếp nhận gồm mã, loại hồ sơ, khách hàng, số tiền đề nghị, thời hạn và ngày cập nhật'],
         [A, 'Click button Tiếp nhận ở một hồ sơ và đồng ý "Tiếp nhận hồ sơ này để thẩm định?"'],
-        ['Hệ thống', 'Gán hồ sơ cho nhân viên, chuyển trạng thái Đang thẩm định, gửi thông báo "Đã tiếp nhận hồ sơ" cho khách hàng, hiển thị "Đã tiếp nhận hồ sơ." và mở chi tiết hồ sơ'],
+        ['Hệ thống', 'Gán hồ sơ cho nhân viên, chuyển trạng thái Đang thẩm định, hiển thị "Đã tiếp nhận hồ sơ." và mở chi tiết hồ sơ'],
       ],
       alt: [['1a', A, 'Click button Mở hàng đợi hoặc thẻ Chờ tiếp nhận trên trang Tổng quan']],
       fail: [
@@ -53,7 +53,7 @@ module.exports = {
       },
       tests: [
         { ui: 'n_queue', name: 'Giao diện màn hình', steps: 'Bấm mục Hàng đợi tiếp nhận', expect: 'Hiển thị bộ lọc, bảng hồ sơ Chờ tiếp nhận và nút Tiếp nhận ở mỗi dòng' },
-        { name: 'Tiếp nhận hồ sơ thành công', steps: 'Bấm Tiếp nhận ở một hồ sơ, chọn OK', data: 'Hồ sơ Chờ tiếp nhận', expect: 'Hiển thị "Đã tiếp nhận hồ sơ.", trạng thái Đang thẩm định, khách hàng nhận thông báo', api: 'claimOk' },
+        { name: 'Tiếp nhận hồ sơ thành công', steps: 'Bấm Tiếp nhận ở một hồ sơ, chọn OK', data: 'Hồ sơ Chờ tiếp nhận', expect: 'Hiển thị "Đã tiếp nhận hồ sơ.", trạng thái Đang thẩm định, khách hàng thấy hồ sơ Đang thẩm định', api: 'claimOk' },
         { name: 'Hai nhân viên cùng tiếp nhận', steps: 'appraisal01 tiếp nhận hồ sơ, appraisal02 tiếp nhận cùng hồ sơ', data: 'Cùng một hồ sơ', expect: 'appraisal02 nhận "Hồ sơ không còn trong hàng đợi."', api: 'claimTaken' },
         { name: 'Mở hồ sơ chưa được giao', steps: 'appraisal02 mở đường dẫn hồ sơ của appraisal01', data: 'Hồ sơ của appraisal01', expect: 'Hiển thị "Không tìm thấy hồ sơ."', api: 'claimOtherDetail' },
       ],
@@ -256,7 +256,7 @@ module.exports = {
       desc: 'Nhân viên thẩm định chọn đúng các trường hoặc giấy tờ cần khách hàng sửa, ghi lý do và hạn bổ sung, sau đó kiểm tra lại phần khách hàng đã nộp bổ sung.',
       trigger: 'Ở thẻ Thẩm định, điền khung Yêu cầu khách hàng bổ sung',
       pre: reviewPre,
-      post: 'Hồ sơ chuyển sang Cần bổ sung theo yêu cầu thẩm định, khách hàng nhận thông báo "Hồ sơ cần bổ sung"',
+      post: 'Hồ sơ chuyển sang Cần bổ sung theo yêu cầu thẩm định',
       rules: [
         'Mỗi yêu cầu có từ 1 đến 20 mục, mỗi mục là một trường của 4 nhóm thông tin hoặc một giấy tờ trong danh mục, không trùng nhau.',
         'Mỗi mục phải có lý do, tối đa 500 ký tự. Hướng dẫn chung tối đa 1.000 ký tự.',
@@ -266,8 +266,8 @@ module.exports = {
       main: [
         [A, 'Chọn Mục cần bổ sung, nhập Lý do, click Thêm mục để thêm mục khác, nhập Hướng dẫn chung và Hạn bổ sung'],
         [A, 'Click button Gửi yêu cầu bổ sung và đồng ý "Gửi các mục bổ sung này cho khách hàng?"'],
-        ['Hệ thống', 'Lưu yêu cầu, chuyển hồ sơ sang Cần bổ sung theo yêu cầu thẩm định, gửi thông báo cho khách hàng và hiển thị "Đã gửi yêu cầu bổ sung."'],
-        ['Hệ thống', 'Khi khách hàng nộp bổ sung, chuyển hồ sơ sang Đã nộp bổ sung và gửi thông báo "Khách hàng đã nộp bổ sung" cho nhân viên'],
+        ['Hệ thống', 'Lưu yêu cầu, chuyển hồ sơ sang Cần bổ sung theo yêu cầu thẩm định và hiển thị "Đã gửi yêu cầu bổ sung."'],
+        ['Hệ thống', 'Khi khách hàng nộp bổ sung, chuyển hồ sơ sang Đã nộp bổ sung'],
       ],
       alt: [['4a', A, 'Kiểm tra lại các mục, chấm Đạt giấy tờ bổ sung và click Lưu đánh giá để đưa hồ sơ về Đang thẩm định']],
       fail: [
@@ -292,7 +292,7 @@ module.exports = {
           'Ở khung "Yêu cầu khách hàng bổ sung", chọn Mục cần bổ sung và nhập Lý do. Bấm "Thêm mục" để thêm mục khác.',
           'Nhập Hướng dẫn chung và Hạn bổ sung nếu cần.',
           'Bấm "Gửi yêu cầu bổ sung" và chọn OK.',
-          'Khi nhận thông báo "Khách hàng đã nộp bổ sung", mở hồ sơ, chấm lại giấy tờ bổ sung và bấm "Lưu đánh giá".',
+          'Khi hồ sơ chuyển sang Đã nộp bổ sung, mở hồ sơ, chấm lại giấy tờ bổ sung và bấm "Lưu đánh giá".',
         ],
         shots: ['n_supplement'],
       },
@@ -311,7 +311,7 @@ module.exports = {
       desc: 'Nhân viên thẩm định phát hành báo cáo PDF của hồ sơ đã xác nhận kết quả để gửi cho khách hàng.',
       trigger: 'Click button Phát hành báo cáo ở hồ sơ Chờ tổng hợp báo cáo',
       pre: 'Hồ sơ ở trạng thái Chờ tổng hợp báo cáo, phiếu đã được xác nhận, nhân viên là người phụ trách',
-      post: 'Báo cáo được lưu với mã HLC-RPT, hồ sơ chuyển sang Hoàn tất tiền thẩm định, khách hàng nhận thông báo',
+      post: 'Báo cáo được lưu với mã HLC-RPT, hồ sơ chuyển sang Hoàn tất tiền thẩm định',
       rules: [
         'Chỉ người phụ trách hồ sơ được phát hành, tài khoản phải đang hoạt động.',
         'Báo cáo gồm 7 mục là thông tin hồ sơ, phương án vay, chỉ số và đối chiếu tiêu chí, đánh giá chuyên môn, kiểm tra giấy tờ, lịch trả nợ dự kiến, nhận xét và bước tiếp theo.',
@@ -322,7 +322,7 @@ module.exports = {
         [A, 'Mở hồ sơ Chờ tổng hợp báo cáo'],
         ['Hệ thống', 'Hiển thị tóm tắt hồ sơ và button Phát hành báo cáo'],
         [A, 'Click button Phát hành báo cáo và đồng ý "Phát hành báo cáo tiền thẩm định cho khách hàng?"'],
-        ['Hệ thống', 'Tạo tệp PDF, lưu báo cáo, chuyển hồ sơ sang Hoàn tất tiền thẩm định, gửi thông báo "Đã phát hành báo cáo" cho khách hàng và mở thẻ Báo cáo'],
+        ['Hệ thống', 'Tạo tệp PDF, lưu báo cáo, chuyển hồ sơ sang Hoàn tất tiền thẩm định và mở thẻ Báo cáo'],
       ],
       alt: [['1a', A, 'Mục Báo cáo đã phát hành liệt kê các hồ sơ Hoàn tất để tải lại báo cáo']],
       fail: [
@@ -340,7 +340,7 @@ module.exports = {
         steps: [
           'Mở hồ sơ có trạng thái "Chờ tổng hợp báo cáo" từ Việc cần làm hoặc danh sách Hồ sơ thẩm định.',
           'Bấm "Phát hành báo cáo" và chọn OK.',
-          'Hệ thống mở thẻ Báo cáo. Khách hàng nhận thông báo và tải được báo cáo PDF.',
+          'Hệ thống mở thẻ Báo cáo. Khách hàng tải được báo cáo PDF ở hồ sơ của mình.',
         ],
         shots: ['n_publish'],
       },
@@ -358,7 +358,7 @@ module.exports = {
       desc: 'Nhân viên thẩm định nhận yêu cầu hỗ trợ, trả lời khách hàng, ghi chú nội bộ, chờ khách hàng phản hồi và đánh dấu đã giải quyết.',
       trigger: 'Click mục Yêu cầu hỗ trợ trên thanh điều hướng',
       pre: 'Nhân viên đã đăng nhập và có quyền xử lý hỗ trợ',
-      post: 'Yêu cầu được trả lời và chuyển trạng thái phù hợp, khách hàng nhận thông báo',
+      post: 'Yêu cầu được trả lời và chuyển trạng thái phù hợp',
       rules: [
         'Yêu cầu có 5 trạng thái là Mới, Đang xử lý, Chờ khách hàng, Đã chuyển tiếp và Đã giải quyết.',
         'Yêu cầu không gắn hồ sơ đang thẩm định nằm ở hàng đợi chung, nhân viên bấm Tiếp nhận để nhận xử lý.',
@@ -368,9 +368,9 @@ module.exports = {
       ],
       main: [
         [A, 'Click mục Yêu cầu hỗ trợ, click button Tiếp nhận ở một yêu cầu Mới và đồng ý "Nhận xử lý yêu cầu hỗ trợ này?"'],
-        ['Hệ thống', 'Chuyển yêu cầu sang Đang xử lý, hiển thị "Đã tiếp nhận yêu cầu." và gửi thông báo cho khách hàng'],
+        ['Hệ thống', 'Chuyển yêu cầu sang Đang xử lý và hiển thị "Đã tiếp nhận yêu cầu."'],
         [A, 'Mở yêu cầu, chọn Ai có thể xem, nhập Nội dung tin nhắn và click button Gửi tin nhắn'],
-        ['Hệ thống', 'Lưu tin nhắn, hiển thị "Đã gửi tin nhắn." và gửi thông báo "Tin nhắn hỗ trợ mới" cho khách hàng nếu tin công khai'],
+        ['Hệ thống', 'Lưu tin nhắn và hiển thị "Đã gửi tin nhắn."'],
       ],
       alt: [
         ['5a', A, 'Click button Chờ khách phản hồi để chuyển yêu cầu sang Chờ khách hàng'],
@@ -405,11 +405,11 @@ module.exports = {
       },
       tests: [
         { ui: 'n_support_detail', name: 'Giao diện màn hình', steps: 'Mở một yêu cầu hỗ trợ đang xử lý', expect: 'Hiển thị Thông tin yêu cầu, Trao đổi, Chuyển lỗi kỹ thuật, Đánh dấu đã giải quyết và Lịch sử xử lý' },
-        { name: 'Tiếp nhận yêu cầu', steps: 'Bấm Tiếp nhận ở yêu cầu Mới', data: 'Yêu cầu Mới', expect: 'Trạng thái Đang xử lý, khách hàng nhận thông báo "Yêu cầu đã được tiếp nhận"', api: 'ticketClaim' },
+        { name: 'Tiếp nhận yêu cầu', steps: 'Bấm Tiếp nhận ở yêu cầu Mới', data: 'Yêu cầu Mới', expect: 'Trạng thái Đang xử lý, khách hàng thấy yêu cầu Đang xử lý', api: 'ticketClaim' },
         { name: 'Ghi chú nội bộ', steps: 'Gửi tin nhắn phạm vi Nội bộ, khách hàng mở yêu cầu', data: 'Ai có thể xem = "Nội bộ"', expect: 'Khách hàng không thấy tin nhắn nội bộ', api: 'ticketInternal' },
         { name: 'Chờ khách hàng khi chưa trả lời', steps: 'Bấm Chờ khách phản hồi khi chưa gửi tin công khai', data: 'Yêu cầu vừa tiếp nhận', expect: 'Hiển thị "Hãy gửi câu hỏi công khai trước khi chờ khách hàng."', api: 'ticketWaitEarly' },
-        { name: 'Giải quyết yêu cầu', steps: 'Trả lời công khai, nhập lý do, bấm Giải quyết yêu cầu', data: 'Lý do = "Đã hướng dẫn khách hàng"', expect: 'Trạng thái Đã giải quyết, khách hàng nhận thông báo', api: 'ticketResolve' },
-        { name: 'Khách hàng mở lại yêu cầu', steps: 'Khách hàng nhập lý do và bấm Mở lại yêu cầu', data: 'Lý do = "Vẫn chưa lưu được"', expect: 'Trạng thái Đang xử lý, nhân viên nhận thông báo "Yêu cầu đã được mở lại"', api: 'ticketReopen' },
+        { name: 'Giải quyết yêu cầu', steps: 'Trả lời công khai, nhập lý do, bấm Giải quyết yêu cầu', data: 'Lý do = "Đã hướng dẫn khách hàng"', expect: 'Trạng thái Đã giải quyết, khách hàng thấy yêu cầu Đã giải quyết', api: 'ticketResolve' },
+        { name: 'Khách hàng mở lại yêu cầu', steps: 'Khách hàng nhập lý do và bấm Mở lại yêu cầu', data: 'Lý do = "Vẫn chưa lưu được"', expect: 'Trạng thái Đang xử lý, yêu cầu trở lại nhân viên đã xử lý', api: 'ticketReopen' },
       ],
     },
     {
@@ -418,7 +418,7 @@ module.exports = {
       desc: 'Nhân viên thẩm định chuyển câu hỏi về sự cố kỹ thuật cho quản trị viên và chỉ chia sẻ phần nội dung tối thiểu cần thiết.',
       trigger: 'Ở chi tiết yêu cầu hỗ trợ, điền khung Chuyển lỗi kỹ thuật cho quản trị viên',
       pre: 'Yêu cầu ở trạng thái Đang xử lý, do chính nhân viên phụ trách, chưa có lượt chuyển tiếp đang chờ',
-      post: 'Yêu cầu chuyển sang Đã chuyển tiếp, quản trị viên nhận thông báo',
+      post: 'Yêu cầu chuyển sang Đã chuyển tiếp, quản trị viên thấy lượt chuyển tiếp ở mục Hỗ trợ kỹ thuật',
       rules: [
         'Chỉ chuyển câu hỏi kỹ thuật. Câu hỏi nghiệp vụ do nhân viên thẩm định tự trả lời.',
         'Người nhận là quản trị viên đang hoạt động có quyền nhận chuyển tiếp hỗ trợ.',
@@ -429,8 +429,8 @@ module.exports = {
       main: [
         [A, 'Chọn Người nhận, nhập Lý do chuyển và Nội dung tối thiểu được chia sẻ'],
         [A, 'Click button Chuyển tiếp và đồng ý "Chia sẻ nội dung này với người nhận nội bộ?"'],
-        ['Hệ thống', 'Lưu lượt chuyển tiếp, chuyển yêu cầu sang Đã chuyển tiếp, gửi thông báo "Yêu cầu chuyển tiếp mới" cho quản trị viên và hiển thị "Đã chuyển tiếp yêu cầu."'],
-        ['Hệ thống', 'Khi quản trị viên phản hồi, đưa yêu cầu về Đang xử lý và gửi thông báo "Có phản hồi nội bộ" cho nhân viên'],
+        ['Hệ thống', 'Lưu lượt chuyển tiếp, chuyển yêu cầu sang Đã chuyển tiếp và hiển thị "Đã chuyển tiếp yêu cầu."'],
+        ['Hệ thống', 'Khi quản trị viên phản hồi, đưa yêu cầu về Đang xử lý'],
       ],
       alt: [['3a', A, 'Nhập lý do hủy và click Hủy chuyển tiếp, đồng ý "Hủy lượt chuyển tiếp này?"']],
       fail: [
@@ -450,13 +450,13 @@ module.exports = {
         steps: [
           'Mở yêu cầu đang xử lý, kéo xuống khung "Chuyển lỗi kỹ thuật cho quản trị viên".',
           'Chọn Người nhận, nhập Lý do chuyển và Nội dung tối thiểu được chia sẻ.',
-          'Bấm "Chuyển tiếp" và chọn OK. Khi quản trị viên phản hồi, bạn nhận thông báo "Có phản hồi nội bộ".',
+          'Bấm "Chuyển tiếp" và chọn OK. Khi quản trị viên phản hồi, yêu cầu trở về Đang xử lý.',
         ],
         shots: ['n_forward'],
       },
       tests: [
         { ui: 'n_forward', name: 'Giao diện màn hình', steps: 'Mở yêu cầu đang xử lý, xem khung chuyển lỗi kỹ thuật', expect: 'Hiển thị Người nhận, Lý do chuyển, Nội dung tối thiểu được chia sẻ và nút Chuyển tiếp' },
-        { name: 'Chuyển lỗi kỹ thuật thành công', steps: 'Chọn quản trị viên, nhập lý do và nội dung, bấm Chuyển tiếp', data: 'Nhóm = "Sự cố kỹ thuật"\nLý do = "Lỗi lưu hồ sơ"', expect: 'Trạng thái Đã chuyển tiếp, quản trị viên nhận thông báo, khách hàng vẫn thấy Đang xử lý', api: 'forwardOk' },
+        { name: 'Chuyển lỗi kỹ thuật thành công', steps: 'Chọn quản trị viên, nhập lý do và nội dung, bấm Chuyển tiếp', data: 'Nhóm = "Sự cố kỹ thuật"\nLý do = "Lỗi lưu hồ sơ"', expect: 'Trạng thái Đã chuyển tiếp, quản trị viên thấy lượt chuyển tiếp, khách hàng vẫn thấy Đang xử lý', api: 'forwardOk' },
         { name: 'Chuyển câu hỏi nghiệp vụ', steps: 'Gửi yêu cầu chuyển tiếp với nhóm Giấy tờ', data: 'Nhóm = "Giấy tờ"', expect: 'Hiển thị "Chỉ chuyển câu hỏi kỹ thuật cho quản trị viên. Câu hỏi nghiệp vụ do nhân viên thẩm định tự trả lời."', api: 'forwardBusiness' },
         { name: 'Chuyển tiếp lần hai khi đang chờ', steps: 'Gửi lượt chuyển tiếp thứ hai khi lượt đầu chưa có phản hồi', data: 'Yêu cầu Đã chuyển tiếp', expect: 'Hiển thị "Trạng thái yêu cầu không cho phép thao tác này."', api: 'forwardTwice' },
       ],

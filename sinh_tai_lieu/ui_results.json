@@ -3,222 +3,204 @@
   "kind": "ui",
   "id": "login",
   "pass": true,
-  "ms": 879
- },
- {
-  "kind": "ui",
-  "id": "profile",
-  "pass": true,
-  "ms": 1691
- },
- {
-  "kind": "ui",
-  "id": "notifications",
-  "pass": true,
-  "ms": 948
+  "ms": 610
  },
  {
   "kind": "ui",
   "id": "c_new",
   "pass": true,
-  "ms": 996
+  "ms": 839
  },
  {
   "kind": "ui",
   "id": "c_personal",
   "pass": true,
-  "ms": 985
+  "ms": 749
  },
  {
   "kind": "ui",
   "id": "c_loan",
   "pass": true,
-  "ms": 1061
+  "ms": 744
  },
  {
   "kind": "ui",
   "id": "c_finance",
   "pass": true,
-  "ms": 985
+  "ms": 735
  },
  {
   "kind": "ui",
   "id": "c_property",
   "pass": true,
-  "ms": 972
+  "ms": 751
  },
  {
   "kind": "ui",
   "id": "c_documents",
   "pass": true,
-  "ms": 1082
+  "ms": 751
  },
  {
   "kind": "ui",
   "id": "c_overview",
   "pass": true,
-  "ms": 1485
+  "ms": 1153
  },
  {
   "kind": "ui",
   "id": "c_failed",
   "pass": true,
-  "ms": 1070
+  "ms": 766
  },
  {
   "kind": "ui",
   "id": "c_supplement",
   "pass": true,
-  "ms": 1776
+  "ms": 1077
  },
  {
   "kind": "ui",
   "id": "c_list",
   "pass": true,
-  "ms": 989
+  "ms": 740
  },
  {
   "kind": "ui",
   "id": "c_report",
   "pass": true,
-  "ms": 1781
+  "ms": 1084
  },
  {
   "kind": "ui",
   "id": "c_support_new",
   "pass": true,
-  "ms": 995
+  "ms": 741
  },
  {
   "kind": "ui",
   "id": "n_queue",
   "pass": true,
-  "ms": 1086
+  "ms": 743
  },
  {
   "kind": "ui",
   "id": "n_review_docs",
   "pass": true,
-  "ms": 1077
+  "ms": 775
  },
  {
   "kind": "ui",
   "id": "n_review_areas",
   "pass": true,
-  "ms": 1034
+  "ms": 774
  },
  {
   "kind": "ui",
   "id": "n_precheck",
   "pass": true,
-  "ms": 1034
+  "ms": 745
  },
  {
   "kind": "ui",
   "id": "n_review_outcome",
   "pass": true,
-  "ms": 1134
+  "ms": 766
  },
  {
   "kind": "ui",
   "id": "n_supplement",
   "pass": true,
-  "ms": 1169
+  "ms": 738
  },
  {
   "kind": "ui",
   "id": "n_publish",
   "pass": true,
-  "ms": 989
+  "ms": 739
  },
  {
   "kind": "ui",
   "id": "n_support_detail",
   "pass": true,
-  "ms": 1502
+  "ms": 1140
  },
  {
   "kind": "ui",
   "id": "n_forward",
   "pass": true,
-  "ms": 1407
+  "ms": 1174
  },
  {
   "kind": "ui",
   "id": "a_user_create",
   "pass": true,
-  "ms": 1323
+  "ms": 1170
  },
  {
   "kind": "ui",
   "id": "a_users",
   "pass": true,
-  "ms": 1034
+  "ms": 746
  },
  {
   "kind": "ui",
   "id": "a_permissions",
   "pass": true,
-  "ms": 1036
+  "ms": 747
  },
  {
   "kind": "ui",
   "id": "a_audit",
   "pass": true,
-  "ms": 861
+  "ms": 768
  },
  {
   "kind": "ui",
   "id": "a_loantypes",
   "pass": true,
-  "ms": 876
+  "ms": 747
  },
  {
   "kind": "ui",
   "id": "a_checklist",
   "pass": true,
-  "ms": 965
+  "ms": 780
  },
  {
   "kind": "ui",
   "id": "a_criteria",
   "pass": true,
-  "ms": 891
+  "ms": 749
  },
  {
   "kind": "ui",
   "id": "a_apps",
   "pass": true,
-  "ms": 860
+  "ms": 749
  },
  {
   "kind": "ui",
   "id": "a_home",
   "pass": true,
-  "ms": 954
+  "ms": 720
  },
  {
   "kind": "ui",
   "id": "a_forwarded",
   "pass": true,
-  "ms": 849
- },
- {
-  "kind": "uiCheck",
-  "id": "passwordMismatch",
-  "pass": true,
-  "ms": 974
+  "ms": 727
  },
  {
   "kind": "uiCheck",
   "id": "docClientType",
   "pass": true,
-  "ms": 1398
+  "ms": 1267
  },
  {
   "kind": "uiCheck",
   "id": "supplementDuplicate",
   "pass": true,
-  "ms": 1571
+  "ms": 1314
  }
 ]

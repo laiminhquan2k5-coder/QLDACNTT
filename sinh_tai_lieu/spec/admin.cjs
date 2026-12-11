@@ -46,7 +46,7 @@ module.exports = {
         steps: [
           'Bấm "Tài khoản" trên thanh điều hướng, sau đó bấm "Tạo tài khoản".',
           'Nhập Họ và tên, Tên đăng nhập, chọn Vai trò và nhập Mật khẩu ban đầu từ 12 ký tự.',
-          'Bấm "Tạo tài khoản". Gửi tên đăng nhập và mật khẩu ban đầu cho nhân viên để họ đổi mật khẩu ở lần đăng nhập đầu.',
+          'Bấm "Tạo tài khoản". Gửi tên đăng nhập và mật khẩu ban đầu cho nhân viên.',
         ],
         shots: ['a_user_create'],
       },
@@ -448,9 +448,9 @@ module.exports = {
       key: 'forwarded', title: 'Phản hồi câu hỏi kỹ thuật được chuyển tiếp', req: 'R20',
       actor: A,
       desc: 'Quản trị viên đọc phần nội dung được nhân viên thẩm định chia sẻ và gửi phản hồi nội bộ.',
-      trigger: 'Click thông báo "Yêu cầu chuyển tiếp mới" hoặc mục Hỗ trợ kỹ thuật',
+      trigger: 'Click mục Hỗ trợ kỹ thuật',
       pre: 'Quản trị viên có quyền Trả lời câu hỏi kỹ thuật được chuyển tiếp và là người nhận',
-      post: 'Lượt chuyển tiếp có phản hồi, yêu cầu về Đang xử lý, nhân viên thẩm định nhận thông báo',
+      post: 'Lượt chuyển tiếp có phản hồi, yêu cầu về Đang xử lý',
       rules: [
         'Quản trị viên chỉ thấy nhóm câu hỏi, lý do chuyển và nội dung được chia sẻ, không thấy trao đổi với khách hàng.',
         'Phản hồi chỉ gửi cho nhân viên thẩm định. Nhân viên quyết định nội dung trả lời khách hàng.',
@@ -460,7 +460,7 @@ module.exports = {
         [A, 'Click mục Hỗ trợ kỹ thuật'],
         ['Hệ thống', 'Hiển thị các lượt chuyển tiếp gồm nhóm câu hỏi, thời điểm, trạng thái, lý do chuyển và nội dung chia sẻ'],
         [A, 'Nhập Phản hồi cho nhân viên thẩm định và click button Gửi phản hồi nội bộ'],
-        ['Hệ thống', 'Lưu phản hồi, đưa yêu cầu về Đang xử lý, gửi thông báo "Có phản hồi nội bộ" và hiển thị "Đã gửi phản hồi nội bộ."'],
+        ['Hệ thống', 'Lưu phản hồi, đưa yêu cầu về Đang xử lý và hiển thị "Đã gửi phản hồi nội bộ."'],
       ],
       alt: [],
       fail: [
@@ -476,7 +476,7 @@ module.exports = {
       guide: {
         intro: 'Quản trị viên xử lý sự cố kỹ thuật mà nhân viên thẩm định chuyển đến.',
         steps: [
-          'Bấm "Hỗ trợ kỹ thuật" hoặc bấm vào thông báo "Yêu cầu chuyển tiếp mới".',
+          'Bấm "Hỗ trợ kỹ thuật" trên thanh điều hướng.',
           'Đọc Lý do chuyển và Nội dung chia sẻ nội bộ.',
           'Nhập phản hồi rồi bấm "Gửi phản hồi nội bộ". Nhân viên thẩm định sẽ trả lời khách hàng.',
         ],
@@ -484,7 +484,7 @@ module.exports = {
       },
       tests: [
         { ui: 'a_forwarded', name: 'Giao diện màn hình', steps: 'Bấm mục Hỗ trợ kỹ thuật', expect: 'Hiển thị các thẻ chuyển tiếp, ô Phản hồi và nút Gửi phản hồi nội bộ' },
-        { name: 'Gửi phản hồi nội bộ', steps: 'Nhập phản hồi, bấm Gửi phản hồi nội bộ', data: 'Phản hồi = "Đã sửa lỗi lưu hồ sơ"', expect: 'Lượt chuyển tiếp Đã phản hồi, yêu cầu về Đang xử lý, nhân viên nhận thông báo "Có phản hồi nội bộ"', api: 'forwardRespond' },
+        { name: 'Gửi phản hồi nội bộ', steps: 'Nhập phản hồi, bấm Gửi phản hồi nội bộ', data: 'Phản hồi = "Đã sửa lỗi lưu hồ sơ"', expect: 'Lượt chuyển tiếp Đã phản hồi, yêu cầu về Đang xử lý', api: 'forwardRespond' },
         { name: 'Phản hồi lượt đã hủy', steps: 'Nhân viên hủy lượt chuyển tiếp, quản trị viên gửi phản hồi', data: 'Lượt chuyển tiếp đã hủy', expect: 'Hiển thị "Trạng thái yêu cầu không cho phép thao tác này."', api: 'forwardCancelled' },
       ],
     },

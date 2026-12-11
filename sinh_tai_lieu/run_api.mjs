@@ -65,7 +65,6 @@ async function published(customer, appraiser) {
   return { a, app: ok(await appraiser(`${a}/publish`, 'POST', {})).application };
 }
 const userId = async (session) => ok(await session('/api/me')).user.id;
-const notes = async session => ok(await session('/api/notifications')).notifications;
 const ticket = (customer, extra = {}) => customer('/api/support', 'POST', { subject: 'Hỏi về giấy tờ', category: 'DOCUMENT', body: 'Sao kê lương cần mấy tháng?', requestId: randomUUID(), ...extra });
 async function forwarded(env) {
   const c = await env.login('customer01'), q = await env.login('appraisal01'), admin = await env.login('admin01');
@@ -111,32 +110,6 @@ const checks = {
     const c = await login('customer01');
     ok(await c('/api/logout', 'POST', {}));
     assert.equal((await c('/api/me')).status, 401);
-  },
-  async passwordOk({ call, login }) {
-    const c = await login('customer01');
-    ok(await c('/api/me/password', 'POST', { current: PASSWORD, next: 'MatKhauMoi!2026' }));
-    ok(await call('/api/login', { method: 'POST', input: { username: 'customer01', password: 'MatKhauMoi!2026' } }));
-  },
-  async passwordShort({ login }) {
-    rejects(await (await login('customer01'))('/api/me/password', 'POST', { current: PASSWORD, next: 'Ngan2026' }), 400, 'Mật khẩu mới cần từ 12 đến 128 ký tự.');
-  },
-  async passwordSame({ login }) {
-    rejects(await (await login('customer01'))('/api/me/password', 'POST', { current: PASSWORD, next: PASSWORD }), 400, 'Mật khẩu mới phải khác mật khẩu hiện tại.');
-  },
-  async passwordWrong({ login }) {
-    rejects(await (await login('customer01'))('/api/me/password', 'POST', { current: 'SaiMatKhau!2026', next: 'MatKhauMoi!2026' }), 400, 'Mật khẩu hiện tại không đúng.');
-  },
-  async notifyPrecheck({ login }) {
-    const c = await login('customer01');
-    const { app } = await submitted(c);
-    assert.ok((await notes(c)).some(n => n.title === 'Đã có kết quả sơ bộ' && n.body === app.code));
-  },
-  async notifyRead({ login }) {
-    const c = await login('customer01');
-    await submitted(c);
-    const [first] = await notes(c);
-    ok(await c(`/api/notifications/${first.id}/read`, 'POST', {}));
-    assert.equal((await notes(c)).find(n => n.id === first.id).read, 1);
   },
 
   // Khách hàng
@@ -384,7 +357,7 @@ const checks = {
     const c = await login('customer01'), q = await login('appraisal01');
     const { a } = await claimed(c, q);
     assert.equal(ok(await q(a)).application.status, 'UNDER_REVIEW');
-    assert.ok((await notes(c)).some(n => n.title === 'Đã tiếp nhận hồ sơ'));
+    assert.equal(ok(await c(a)).application.status, 'UNDER_REVIEW');
   },
   async claimTaken({ login }) {
     const c = await login('customer01'), q1 = await login('appraisal01'), q2 = await login('appraisal02');
@@ -514,7 +487,7 @@ const checks = {
     const c = await login('customer01'), q = await login('appraisal01');
     const t = ok(await ticket(c)).ticket;
     assert.equal(ok(await q(`/api/support/${t.id}/claim`, 'POST', {})).ticket.status, 'IN_PROGRESS');
-    assert.ok((await notes(c)).some(n => n.title === 'Yêu cầu đã được tiếp nhận'));
+    assert.equal(ok(await c(`/api/support/${t.id}`)).ticket.status, 'IN_PROGRESS');
   },
   async ticketInternal({ login }) {
     const c = await login('customer01'), q = await login('appraisal01');
@@ -536,7 +509,7 @@ const checks = {
     ok(await q(`${p}/claim`, 'POST', {}));
     ok(await q(`${p}/messages`, 'POST', { body: 'Cần 6 tháng sao kê.', visibility: 'PUBLIC', clientMessageId: randomUUID() }));
     assert.equal(ok(await q(`${p}/resolve`, 'POST', { reason: 'Đã hướng dẫn khách hàng' })).ticket.status, 'RESOLVED');
-    assert.ok((await notes(c)).some(n => n.title === 'Yêu cầu đã được giải quyết'));
+    assert.equal(ok(await c(p)).ticket.status, 'RESOLVED');
   },
   async ticketReopen({ login }) {
     const c = await login('customer01'), q = await login('appraisal01');
@@ -545,13 +518,13 @@ const checks = {
     ok(await q(`${p}/messages`, 'POST', { body: 'Cần 6 tháng sao kê.', visibility: 'PUBLIC', clientMessageId: randomUUID() }));
     ok(await q(`${p}/resolve`, 'POST', { reason: 'Đã hướng dẫn khách hàng' }));
     assert.equal(ok(await c(`${p}/reopen`, 'POST', { reason: 'Vẫn chưa lưu được' })).ticket.status, 'IN_PROGRESS');
-    assert.ok((await notes(q)).some(n => n.title === 'Yêu cầu đã được mở lại'));
+    assert.equal(ok(await q(p)).ticket.status, 'IN_PROGRESS');
   },
   async forwardOk(env) {
     const { c, q, admin, p, sent } = await forwarded(env);
     assert.equal(ok(sent).ticket.status, 'FORWARDED');
     assert.equal(ok(await c(p)).ticket.status, 'IN_PROGRESS');
-    assert.ok((await notes(admin)).some(n => n.title === 'Yêu cầu chuyển tiếp mới'));
+    assert.ok(ok(await admin('/api/support')).forwarded.some(f => f.ticketId === ok(sent).ticket.id));
     assert.equal(ok(await q(p)).ticket.status, 'FORWARDED');
   },
   async forwardBusiness({ login }) {
@@ -707,7 +680,7 @@ const checks = {
     const ref = ok(await admin('/api/support')).forwarded[0].id;
     ok(await admin(`/api/support/forwarded/${ref}/respond`, 'POST', { body: 'Đã sửa lỗi lưu hồ sơ' }));
     assert.equal(ok(await q(p)).ticket.status, 'IN_PROGRESS');
-    assert.ok((await notes(q)).some(n => n.title === 'Có phản hồi nội bộ'));
+    assert.equal(ok(await admin('/api/support')).forwarded.find(f => f.id === ref).status, 'RESPONDED');
   },
   async forwardCancelled(env) {
     const { q, admin, sent } = await forwarded(env);

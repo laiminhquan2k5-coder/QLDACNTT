@@ -13,7 +13,7 @@ npm start
 
 Trên Windows có thể nhấp đúp `start.bat` thay cho hai lệnh trên. File tự cài thư viện ở lần đầu, bật máy chủ và mở trình duyệt. Đóng cửa sổ đen để tắt ứng dụng.
 
-Mở <http://127.0.0.1:3000>. Ở trang đăng nhập có nút điền sẵn từng vai trò; nếu đã đổi mật khẩu seed, hãy nhập mật khẩu đó thay cho mật khẩu điền sẵn.
+Mở <http://127.0.0.1:3000>. Ở trang đăng nhập có nút điền sẵn từng vai trò.
 
 | Vai trò | Tài khoản |
 | --- | --- |
@@ -37,13 +37,13 @@ Với cơ sở dữ liệu tạo từ bản cũ, máy chủ chuyển các tài k
 
 ## Các chức năng của người dùng
 
-Khách hàng: đăng nhập qua ngân hàng; chọn loại hồ sơ và nhập thông tin cơ bản; nhập thông tin khoản vay; nhập thông tin tài sản bảo đảm; nhập thông tin năng lực tài chính; theo dõi trạng thái hồ sơ; xem thông báo; gửi câu hỏi và xem phản hồi.
+Khách hàng: đăng nhập qua ngân hàng; chọn loại hồ sơ và nhập thông tin cơ bản; nhập thông tin khoản vay; nhập thông tin tài sản bảo đảm; nhập thông tin năng lực tài chính; theo dõi trạng thái hồ sơ; gửi câu hỏi và xem phản hồi.
 
-Nhân viên thẩm định hồ sơ: đăng nhập; hỗ trợ nhập thông tin hồ sơ; theo dõi hồ sơ; quản lý trạng thái hồ sơ; kiểm tra tính đầy đủ của hồ sơ; đánh giá pháp lý tài sản bảo đảm; đánh giá năng lực tài chính; ghi nhận kết quả thẩm định; yêu cầu bổ sung hồ sơ; tiếp nhận và trả lời câu hỏi của khách hàng, trong đó câu hỏi gắn với hồ sơ đang thẩm định tự chuyển cho người thẩm định hồ sơ đó, còn lỗi kỹ thuật thì chuyển cho quản trị viên; xem thông báo.
+Nhân viên thẩm định hồ sơ: đăng nhập; hỗ trợ nhập thông tin hồ sơ; theo dõi hồ sơ; quản lý trạng thái hồ sơ; kiểm tra tính đầy đủ của hồ sơ; đánh giá pháp lý tài sản bảo đảm; đánh giá năng lực tài chính; ghi nhận kết quả thẩm định; yêu cầu bổ sung hồ sơ; tiếp nhận và trả lời câu hỏi của khách hàng, trong đó câu hỏi gắn với hồ sơ đang thẩm định tự chuyển cho người thẩm định hồ sơ đó, còn lỗi kỹ thuật thì chuyển cho quản trị viên.
 
-Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt sơ bộ; quản lý người dùng; phân quyền theo vai trò và phân quyền riêng cho từng tài khoản nhân viên; tra cứu hoạt động của từng tài khoản nhân viên; quản lý loại hồ sơ; quản lý checklist hồ sơ; quản lý tiêu chí đánh giá; xem báo cáo và thông báo.
+Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt sơ bộ; quản lý người dùng; phân quyền theo vai trò và phân quyền riêng cho từng tài khoản nhân viên; tra cứu hoạt động của từng tài khoản nhân viên; quản lý loại hồ sơ; quản lý checklist hồ sơ; quản lý tiêu chí đánh giá; xem báo cáo.
 
-Giao diện là HTML/CSS/JavaScript trong `public/`. `server.mjs` phục vụ giao diện, xác thực, thông báo và quản trị; `applications.mjs` xử lý hồ sơ và PDF; `finance.mjs` tính chỉ số bằng số thập phân; `support.mjs` xử lý phiếu hỗ trợ khách hàng. `schema.sql` và các bảng hỗ trợ khởi tạo SQLite tại chỗ. API chính gồm `/api/login`, `/api/me`, `/api/applications`, `/api/support`, `/api/notifications` và `/api/admin`; mã nguồn là tham chiếu cho cấu trúc dữ liệu của các thao tác con.
+Giao diện là HTML/CSS/JavaScript trong `public/`. `server.mjs` phục vụ giao diện, xác thực và quản trị; `applications.mjs` xử lý hồ sơ và PDF; `finance.mjs` tính chỉ số bằng số thập phân; `support.mjs` xử lý phiếu hỗ trợ khách hàng. `schema.sql` và các bảng hỗ trợ khởi tạo SQLite tại chỗ. API chính gồm `/api/login`, `/api/me`, `/api/applications`, `/api/support` và `/api/admin`; mã nguồn là tham chiếu cho cấu trúc dữ liệu của các thao tác con.
 
 ## Kiểm thử
 
@@ -56,7 +56,7 @@ npm run test:load
 
 Nếu chưa tải Chromium của Playwright, có thể dùng trình duyệt đã cài sẵn: `PW_CHANNEL=msedge npm run test:browser` (hoặc `chrome`).
 
-Đã chạy thành công 12 bài kiểm thử Node.js, 1 bài kiểm thử trình duyệt và 1 bài kiểm thử tải. Phạm vi gồm công thức tài chính, gợi ý số tiền vay, lịch trả nợ, tiêu chí tuổi và DSR, kiểm tra quyền sở hữu, tranh chấp tiếp nhận, chấm 5 mục chuyên môn, hạn bổ sung, phát hành PDF, quyền chỉ đọc của quản trị viên, quản lý loại hồ sơ, checklist, vai trò và đổi mật khẩu, ma trận phân quyền động, quyền riêng theo tài khoản, tra cứu nhật ký theo tài khoản, giao phiếu hỗ trợ cho nhân viên thẩm định và chỉ chuyển lỗi kỹ thuật cho quản trị viên, khóa phiên, đăng nhập ba vai trò, lưu phiếu thẩm định trên giao diện và tạo bản nháp trên kích thước màn hình di động. Bài kiểm thử tải cho 200 khách hàng cùng lúc đăng nhập, lập hồ sơ, tải giấy tờ và nộp hồ sơ. Test dùng cơ sở dữ liệu tạm và không sửa dữ liệu demo đang chạy.
+Đã chạy thành công 12 bài kiểm thử Node.js, 1 bài kiểm thử trình duyệt và 1 bài kiểm thử tải. Phạm vi gồm công thức tài chính, gợi ý số tiền vay, lịch trả nợ, tiêu chí tuổi và DSR, kiểm tra quyền sở hữu, tranh chấp tiếp nhận, chấm 5 mục chuyên môn, hạn bổ sung, phát hành PDF, quyền chỉ đọc của quản trị viên, quản lý loại hồ sơ, checklist và vai trò, ma trận phân quyền động, quyền riêng theo tài khoản, tra cứu nhật ký theo tài khoản, giao phiếu hỗ trợ cho nhân viên thẩm định và chỉ chuyển lỗi kỹ thuật cho quản trị viên, khóa phiên, đăng nhập ba vai trò, lưu phiếu thẩm định trên giao diện và tạo bản nháp trên kích thước màn hình di động. Bài kiểm thử tải cho 200 khách hàng cùng lúc đăng nhập, lập hồ sơ, tải giấy tờ và nộp hồ sơ. Test dùng cơ sở dữ liệu tạm và không sửa dữ liệu demo đang chạy.
 
 ## Giới hạn hiện tại
 

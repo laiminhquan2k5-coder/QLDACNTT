@@ -4,7 +4,9 @@ const path = require('path');
 const D = require('./docx.cjs');
 
 const meta = require('./spec/meta.cjs');
-const groups = ['common', 'customer', 'appraiser', 'admin'].map(k => require(`./spec/${k}.cjs`));
+const layout = require('./spec/srs_sections.cjs');
+const groups = ['common', 'customer', 'appraiser', 'admin'].map(k => srsGroup(require(`./spec/${k}.cjs`), layout[k]));
+const unplaced = groups.flatMap(g => g.unplaced);
 const SHOTS = path.join(__dirname, 'shots');
 const DIAGRAMS = path.join(__dirname, 'so_do');
 const outFile = process.argv[2];
@@ -18,6 +20,28 @@ function displayKind(msg, isFailure) {
   if (FIELD_VALIDITY.has(msg)) return 'Cảnh báo tại ô nhập';
   if (!/[.!]$/.test(msg)) return 'Nội dung hiển thị trên trang';
   return isFailure ? 'Toast lỗi' : 'Toast thành công';
+}
+
+function srsGroup(group, { sections, diagramTitle, ...overrides }) {
+  const byKey = new Map(group.funcs.map(f => [f.key, f]));
+  const funcOf = key => { if (!byKey.has(key)) throw new Error(`${group.key} has no function ${key}`); return byKey.get(key); };
+  const placed = sections.flatMap(s => s.keys);
+  return {
+    ...group, ...overrides,
+    diagram: { ...group.diagram, title: diagramTitle ?? group.diagram.title },
+    funcs: sections.map(s => s.keys.length === 1 ? { ...funcOf(s.keys[0]), ...s } : mergedSection(s, s.keys.map(funcOf))),
+    unplaced: group.funcs.filter(f => !placed.includes(f.key)).map(f => `${group.key}.${f.key}`),
+  };
+}
+
+function mergedSection(section, funcs) {
+  return {
+    ...section,
+    req: [...new Set(funcs.flatMap(f => f.req.split(', ')))].sort().join(', '),
+    rules: [...new Set(funcs.flatMap(f => f.rules))],
+    shots: funcs.flatMap(f => f.shots),
+    screens: funcs.map(f => ({ title: f.title, fields: f.fields })),
+  };
 }
 
 const messages = new Map();
@@ -72,9 +96,14 @@ function useCaseTable(f) {
 }
 
 const FIELD_WIDTHS = [1500, 850, 1150, 950, 1200, 1000, 2411];
+const fieldRow = x => [x.name, { text: x.req, jc: 'center' }, x.kind, x.act, x.def, { text: x.max, jc: 'center' }, x.desc];
+// A merged section lists the fields of each of its screens under a row naming that screen.
 const fieldTable = f => D.table(FIELD_WIDTHS, [
   ['Tên trường', 'Bắt buộc', 'Kiểu hiển thị', 'Kiểu thao tác', 'Hiển thị mặc định', 'Max length', 'Mô tả'],
-  ...f.fields.map(x => [x.name, { text: x.req, jc: 'center' }, x.kind, x.act, x.def, { text: x.max, jc: 'center' }, x.desc]),
+  ...(f.screens ?? [{ fields: f.fields }]).flatMap(s => [
+    ...(s.title ? [[{ text: s.title, b: true, span: FIELD_WIDTHS.length }]] : []),
+    ...s.fields.map(fieldRow),
+  ]),
 ], { size: 22 });
 
 out.push(D.heading(1, 'Yêu cầu chức năng'));
@@ -106,6 +135,6 @@ for (const [title, items] of meta.srs.nfr) out.push(D.heading(2, title), ...item
 
 D.writeDocx({
   workDir: path.join(os.tmpdir(), 'qldacntt_srs'), outFile, coverTitle: meta.srs.coverTitle, date: meta.date,
-  lists: ['figures', 'tables'], content: out, images: doc.images, tocLevels: 3,
+  lists: ['figures', 'tables'], content: out, images: doc.images, tocLevels: 4,
 });
-console.log('functions', groups.reduce((a, g) => a + g.funcs.length, 0), 'images', doc.images.length, 'captions', captions.size, 'messages', messages.size);
+console.log('sections', groups.reduce((a, g) => a + g.funcs.length, 0), 'left out', unplaced.join(' ') || 'none', 'images', doc.images.length, 'captions', captions.size, 'messages', messages.size);

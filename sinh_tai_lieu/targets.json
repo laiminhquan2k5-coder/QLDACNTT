@@ -4,16 +4,6 @@
   "account": "login"
  },
  {
-  "name": "profile",
-  "account": "customer01",
-  "route": "profile"
- },
- {
-  "name": "notifications",
-  "account": "customer01",
-  "route": "notifications"
- },
- {
   "name": "c_home",
   "account": "customer01"
  },

@@ -1,7 +1,7 @@
 // Scans every string in the specs and the fixed text of the builders for banned punctuation and citation-style phrasing.
 // Text inside double quotes is app text shown verbatim, so it is exempt.
 const fs = require('fs');
-const files = ['common', 'customer', 'appraiser', 'admin', 'meta'].map(k => `./spec/${k}.cjs`);
+const files = ['common', 'customer', 'appraiser', 'admin', 'meta', 'srs_sections'].map(k => `./spec/${k}.cjs`);
 const RULES = [
   ['en/em dash', /[–—]/],
   ['semicolon', /;/],

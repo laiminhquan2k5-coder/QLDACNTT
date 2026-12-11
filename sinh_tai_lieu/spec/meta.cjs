@@ -8,35 +8,9 @@ module.exports = {
       {
         title: 'Mục đích tài liệu',
         paras: [
-          'Tài liệu SRS (Software Requirements Specification) mô tả chi tiết yêu cầu chức năng và phi chức năng của hệ thống HousingLoanChecker, cổng tiền thẩm định hồ sơ vay mua nhà trực tuyến. Tài liệu là cơ sở thống nhất giữa nhóm phân tích nghiệp vụ, nhóm phát triển, nhóm kiểm thử và ngân hàng (giả định) trong quá trình thiết kế, xây dựng, kiểm thử và nghiệm thu hệ thống.',
-          'Mỗi chức năng được đặc tả bằng quy tắc nghiệp vụ, kịch bản ca sử dụng, luồng sự kiện chính, luồng thay thế, luồng thất bại kèm nội dung thông báo, màn hình minh họa và mô tả từng trường trên màn hình. Nhờ đó, nhóm phát triển xây dựng đúng hành vi mong muốn, còn nhóm kiểm thử dùng chính các luồng này để thiết kế kịch bản kiểm thử.',
-        ],
-      },
-      {
-        title: 'Phạm vi hệ thống',
-        paras: [
-          'HousingLoanChecker hỗ trợ khách hàng tự lập hồ sơ vay mua nhà theo hai loại là nhà đã có giấy chứng nhận và nhà mua theo hợp đồng với chủ đầu tư, tải giấy tờ, nhận kết quả đánh giá năng lực tài chính sơ bộ ngay khi nộp và theo dõi tiến độ đến khi nhận báo cáo tiền thẩm định. Nhân viên thẩm định tiếp nhận hồ sơ đạt sơ bộ, đối chiếu giấy tờ, đánh giá chuyên môn, yêu cầu bổ sung và phát hành báo cáo. Quản trị viên quản lý tài khoản, phân quyền, loại hồ sơ, checklist giấy tờ, bộ tiêu chí và giám sát toàn bộ hồ sơ.',
-          'Kết quả của hệ thống là kết quả tiền thẩm định mang tính mô phỏng, không phải quyết định cấp tín dụng hay cam kết giải ngân. Hệ thống chưa kết nối với CIC, Core Banking hay dịch vụ định giá tài sản bên ngoài, các kết nối này thuộc phạm vi mở rộng trong tương lai.',
-        ],
-      },
-      {
-        title: 'Tác nhân của hệ thống',
-        paras: ['Hệ thống có ba tác nhân, mỗi tác nhân dùng một không gian làm việc riêng với thanh điều hướng riêng sau khi đăng nhập.'],
-        table: {
-          caption: 'Các tác nhân của hệ thống',
-          head: ['Tác nhân', 'Mô tả', 'Chức năng chính'],
-          rows: [
-            ['Khách hàng', 'Người có nhu cầu vay mua nhà, tài khoản được đồng bộ từ ngân hàng', 'Lập và nộp hồ sơ, xem kết quả sơ bộ, bổ sung hồ sơ, theo dõi trạng thái, tải báo cáo, gửi yêu cầu hỗ trợ'],
-            ['Nhân viên thẩm định', 'Cán bộ ngân hàng phụ trách tiền thẩm định hồ sơ', 'Tiếp nhận hồ sơ, kiểm tra giấy tờ, đánh giá pháp lý và năng lực tài chính, ghi nhận kết quả, yêu cầu bổ sung, phát hành báo cáo, xử lý hỗ trợ'],
-            ['Quản trị viên', 'Người quản trị hệ thống', 'Quản lý tài khoản và phân quyền, tra cứu nhật ký, cấu hình loại hồ sơ, checklist và bộ tiêu chí, xem hồ sơ chỉ đọc, phản hồi lỗi kỹ thuật'],
-          ],
-        },
-      },
-      {
-        title: 'Quy ước trình bày',
-        paras: [
-          'Mỗi chức năng ghi kèm mã yêu cầu từ R01 đến R20, trùng với danh sách yêu cầu chức năng trong tài liệu Quản lý dự án, để truy vết từ yêu cầu đến đặc tả và kịch bản kiểm thử. Trong bảng luồng sự kiện, cột STT dạng 3a cho biết luồng thay thế hoặc thất bại xảy ra tại bước 3 của luồng chính.',
-          'Nội dung trong dấu ngoặc kép là chữ hiển thị đúng như trên giao diện. Phần trong ngoặc nhọn như {tên trường} được hệ thống thay bằng giá trị cụ thể khi hiển thị. Tất cả thông báo được tổng hợp ở mục Thông báo hệ thống với mã từ TB01.',
+          'Tài liệu đặc tả yêu cầu phần mềm (Software Requirements Specification, SRS) mô tả các yêu cầu chức năng và phi chức năng của hệ thống HousingLoanChecker, cổng tiền thẩm định hồ sơ vay mua nhà trực tuyến. Tài liệu được xây dựng nhằm thống nhất cách hiểu về hệ thống giữa các bên liên quan, gồm nhóm phân tích nghiệp vụ, nhóm thiết kế và nhóm phát triển phần mềm.',
+          'Về yêu cầu chức năng, tài liệu đặc tả bốn nhóm là xác thực người dùng, chức năng khách hàng, chức năng nhân viên thẩm định và chức năng quản trị, trong đó mỗi chức năng gồm quy tắc nghiệp vụ, đặc tả ca sử dụng, màn hình minh họa và mô tả màn hình. Về yêu cầu phi chức năng, tài liệu nêu các yêu cầu về hiệu năng, bảo mật, tính sẵn sàng, sao lưu dữ liệu, khả năng tương thích, khả năng sử dụng và khả năng bảo trì.',
+          'Thông qua tài liệu này, đội ngũ phát triển hiểu rõ phạm vi và hành vi mong muốn của hệ thống, nhờ đó quá trình thiết kế và xây dựng diễn ra chính xác và đồng bộ, còn nhóm kiểm thử có căn cứ để thiết kế kịch bản kiểm thử và nghiệm thu.',
         ],
       },
     ],

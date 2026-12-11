@@ -127,7 +127,7 @@ function renderPdf(data) {
 }
 
 export async function applicationRoute(ctx) {
-  const {db,user,path,method,body,json:send,fail,tx,notify,audit,binary,multipart,reconcile,can} = ctx;
+  const {db,user,path,method,body,json:send,fail,tx,audit,binary,multipart,reconcile,can} = ctx;
   const need = code => { if (!can(code)) fail(403,'Vai trò của bạn chưa được cấp quyền cho chức năng này.'); };
   const m = /^\/api\/applications(?:\/(\d+)(?:\/([a-z-]+)(?:\/(\d+))?)?)?$/.exec(path);
   if (!m) return false;
@@ -216,7 +216,6 @@ export async function applicationRoute(ctx) {
     return false;
   }
   const want = (condition,msg='Không thể thực hiện ở trạng thái hiện tại.')=>{if(!condition)fail(409,msg);};
-  const tell = (a,title,content,to=a.customer_id)=>notify(to,title,content,`/applications/${id}`);
   if (method==='POST'&&action==='documents'&&!docId) {
     authorize(get());
     if (!customer) fail(403,'Chỉ khách hàng được tải giấy tờ.');
@@ -261,7 +260,6 @@ export async function applicationRoute(ctx) {
       want(fresh.status==='PENDING_REPORT'&&review()?.confirmed);
       db.prepare('INSERT INTO reports(application_id,code,payload,pdf,hash,at) VALUES(?,?,?,?,?,?)').run(id,reportCode,json(data),pdf,sha(pdf),at);
       change(fresh,'COMPLETED',null);
-      tell(fresh,'Đã phát hành báo cáo',`Kết quả tiền thẩm định ${fresh.code} đã sẵn sàng.`);
       return {application:detail(get())};
     }));
   }
@@ -275,7 +273,7 @@ export async function applicationRoute(ctx) {
       if(!a)fail(404,'Không tìm thấy hồ sơ.');
       want(a.status==='PENDING_REVIEW'&&!a.assigned_to,'Hồ sơ không còn trong hàng đợi.');
       db.prepare('UPDATE applications SET assigned_to=? WHERE id=?').run(actor,id);
-      change(a,'UNDER_REVIEW');reconcile?.(db,id);tell(a,'Đã tiếp nhận hồ sơ',a.code);
+      change(a,'UNDER_REVIEW');reconcile?.(db,id);
       return {application:detail(get())};
     }
     authorize(a);
@@ -318,7 +316,7 @@ export async function applicationRoute(ctx) {
         if (!validation.isValid||validation.errors.length) return {...validation,isValid:false,application:detail(a)};
         const {snapId}=snapshot(a,form,docs());
         db.prepare("UPDATE supplements SET status='SUBMITTED',submitted_snapshot=? WHERE id=?").run(snapId,s.id);
-        change(a,'RESUBMITTED');tell(a,'Khách hàng đã nộp bổ sung',a.code,a.assigned_to);
+        change(a,'RESUBMITTED');
       } else {
         if (action==='submit'&&['PRECHECK_PASSED','PRECHECK_FAILED','PRECHECK_INCOMPLETE'].includes(a.status)) return {application:detail(a),isValid:true};
         want(draft.includes(a.status));
@@ -328,7 +326,7 @@ export async function applicationRoute(ctx) {
         if(action==='validate')return {...validation,application:detail(get())};
         change(a,'PENDING_ASSESSMENT');change(a,'ASSESSING',null);
         const {result}=snapshot(a,form,files);
-        change(a,`PRECHECK_${result.outcome}`,null);tell(a,'Đã có kết quả sơ bộ',a.code);
+        change(a,`PRECHECK_${result.outcome}`,null);
         return {...validation,application:detail(get())};
       }
     } else if (['supplement','review','finalize'].includes(action)) {
@@ -349,7 +347,7 @@ export async function applicationRoute(ctx) {
         if(a.status==='RESUBMITTED'&&s?.status==='SUBMITTED')db.prepare("UPDATE supplements SET status='REJECTED' WHERE id=?").run(s.id);
         db.prepare("INSERT INTO supplements(application_id,base_snapshot,status,items,note,at,due) VALUES(?,?,'OPEN',?,?,?,?)").run(id,snap.id,json(requested),String(input.note??'').slice(0,1000),now(),due);
         if(a.status==='RESUBMITTED')change(a,'UNDER_REVIEW');
-        change(a,'SUPPLEMENT_REQUIRED');tell(a,'Hồ sơ cần bổ sung',a.code);
+        change(a,'SUPPLEMENT_REQUIRED');
       }else if(action==='review'){
         want(['UNDER_REVIEW','RESUBMITTED'].includes(a.status));
         const applicable=JSON.parse(snap.payload).checklist;

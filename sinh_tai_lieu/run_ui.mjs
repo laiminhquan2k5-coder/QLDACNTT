@@ -15,8 +15,6 @@ const fieldsIn = '#loan-fields :is(input,select,textarea)';
 // Texts must be visible, counts are [selector, expected number], values are [selector, expected value].
 const expected = {
   login: { texts: ['Tên đăng nhập', 'Mật khẩu', 'Đăng nhập'] },
-  profile: { texts: ['Thông tin tài khoản', 'Hồ sơ tài khoản', 'Đổi mật khẩu'] },
-  notifications: { texts: ['Đã có kết quả sơ bộ'] },
   c_new: { texts: ['Nhà có giấy chứng nhận', 'Nhà theo hợp đồng chủ đầu tư', 'Tạo bản nháp'] },
   c_personal: { texts: ['Lưu thay đổi', 'Lưu và tiếp tục'], counts: [[fieldsIn, 13]] },
   c_loan: { counts: [[fieldsIn, 6]], values: [['[name=method]', 'EMI']] },
@@ -107,18 +105,6 @@ async function blocked(page, urlPart, act) {
   if (sent.length) throw new Error(`đã gửi ${sent.length} yêu cầu`);
 }
 const clientChecks = {
-  async passwordMismatch() {
-    const page = await signIn('customer01');
-    await page.goto(`${origin}/#/profile`);
-    const form = page.locator('#password-form');
-    await form.locator('[name=current]').fill('HousingDemo!2026');
-    await form.locator('[name=next]').fill('MatKhauMoi!2026');
-    await form.locator('[name=confirm]').fill('MatKhauKhac!2026');
-    await blocked(page, '/api/me/password', () => form.locator('button[type=submit]').click());
-    const message = await form.locator('[name=confirm]').evaluate(el => el.validationMessage);
-    await page.close();
-    if (message !== 'Mật khẩu nhập lại không khớp.') throw new Error(`thông báo: ${message}`);
-  },
   async docClientType() {
     const page = await openTarget(targets.c_documents);
     const form = page.locator('form[data-upload]').first();

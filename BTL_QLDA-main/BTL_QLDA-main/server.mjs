@@ -53,7 +53,6 @@ const checkPassword = async (password,hash) => timingSafeEqual(Buffer.from(await
 const ttl=8*60*60;
 const session = db.prepare(`SELECT ${projection.split(', ').map(c=>`u.${c}`).join(', ')} FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>? AND u.active=1`);
 const cookie = (token,age) => `hlc_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}`;
-const notify = (userId,title,body,link) => db.prepare('INSERT INTO notifications(user_id,title,body,link,at) VALUES(?,?,?,?,?)').run(userId,title,body,link,now());
 const audit = (actor,action,target) => db.prepare('INSERT INTO audit_log(actor_id,action,target,at) VALUES(?,?,?,?)').run(actor??null,action,String(target??''),now());
 function tx(run) {
   db.exec('BEGIN IMMEDIATE');
@@ -328,29 +327,7 @@ const listener=createServer(async(req,res)=>{
     const user=getSession();if(!user)fail(401,'Vui lòng đăng nhập.');
     if(path==='/api/me'&&method==='GET')return json({user:{...user,permissions:permissionsOf(db,user)}});
     if(path==='/api/loan-types'&&method==='GET')return json({loanTypes:db.prepare('SELECT code,name,description FROM loan_types WHERE active=1 ORDER BY sort, code').all()});
-    if(path==='/api/me/password'&&method==='POST'){
-      const input=await body();
-      const current=typeof input.current==='string'?input.current:'', next=typeof input.next==='string'?input.next:'';
-      if(next.length<12||next.length>128)fail(400,'Mật khẩu mới cần từ 12 đến 128 ký tự.');
-      if(next===current)fail(400,'Mật khẩu mới phải khác mật khẩu hiện tại.');
-      const raw=db.prepare('SELECT password_hash FROM users WHERE id=?').get(user.id);
-      if(current.length>128||!await checkPassword(current,raw.password_hash))fail(400,'Mật khẩu hiện tại không đúng.');
-      const hash=await passwordHash(next);
-      sameSession();
-      tx(()=>{
-        if(!db.prepare('UPDATE users SET password_hash=? WHERE id=? AND password_hash=?').run(hash,user.id,raw.password_hash).changes)fail(409,'Mật khẩu vừa được thay đổi ở nơi khác. Hãy thử lại.');
-        db.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').run(user.id,tokenHash);
-        audit(user.id,'CHANGE_PASSWORD','auth');
-      });
-      return json({ok:true});
-    }
-    if(path==='/api/notifications'&&method==='GET')return json({notifications:db.prepare('SELECT id,title,body,link,read,at FROM notifications WHERE user_id=? ORDER BY id DESC LIMIT 100').all(user.id)});
-    const n=/^\/api\/notifications\/(\d+)\/read$/.exec(path);
-    if(n&&method==='POST'){
-      if(!db.prepare('UPDATE notifications SET read=1 WHERE id=? AND user_id=?').run(+n[1],user.id).changes)fail(404,'Không tìm thấy thông báo.');
-      return json({ok:true});
-    }
-    const ctx={db,user,path,method,body,json,fail,tx,notify,audit,binary,multipart,reconcile:support.reconcileSupport,can:code=>can(user,code)};
+    const ctx={db,user,path,method,body,json,fail,tx,audit,binary,multipart,reconcile:support.reconcileSupport,can:code=>can(user,code)};
     if(await applicationRoute(ctx)||await support.supportRoute(ctx)||await adminRoute(ctx))return;
     fail(404,'Không tìm thấy chức năng.');
   }catch(error){
@@ -360,7 +337,7 @@ const listener=createServer(async(req,res)=>{
   }
 });
 if(process.env.HLC_SEED_SAMPLES!=='0'){
-  await seedApplications({db,tx,notify,audit,fail,can,reconcile:support.reconcileSupport});
+  await seedApplications({db,tx,audit,fail,can,reconcile:support.reconcileSupport});
   support.seedSupport(db);
 }
 listener.listen(port,host,()=>console.log(`HousingLoanChecker: http://${host}:${listener.address().port}`));

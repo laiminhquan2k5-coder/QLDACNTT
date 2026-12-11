@@ -3,9 +3,9 @@ const F = (name, req, kind, act, def, max, desc) => ({ name, req, kind, act, def
 
 module.exports = {
   key: 'common',
-  title: 'Xác thực người dùng và chức năng dùng chung',
-  overview: 'Nhóm chức năng này áp dụng cho cả ba vai trò Khách hàng, Nhân viên thẩm định và Quản trị viên. Người dùng đăng nhập bằng tài khoản được cấp, sau đó có thể đổi mật khẩu, xem thông báo và đăng xuất khỏi hệ thống.',
-  diagram: { file: 'uc_srs_dung_chung', actor: 'Người dùng', title: 'Xác thực và chức năng dùng chung' },
+  title: 'Xác thực người dùng',
+  overview: 'Nhóm chức năng này áp dụng cho cả ba vai trò Khách hàng, Nhân viên thẩm định và Quản trị viên. Người dùng đăng nhập bằng tài khoản được cấp và đăng xuất khi kết thúc phiên làm việc.',
+  diagram: { file: 'uc_srs_dung_chung', actor: 'Người dùng', title: 'Xác thực người dùng' },
   funcs: [
     {
       key: 'login', title: 'Đăng nhập', req: 'R02, R03',
@@ -91,99 +91,6 @@ module.exports = {
       },
       tests: [
         { name: 'Đăng xuất thành công', steps: 'Đăng nhập, bấm Đăng xuất, sau đó mở lại một trang cần đăng nhập', data: 'Tên đăng nhập = "customer01"', expect: 'Quay về màn hình Đăng nhập, phiên cũ không còn truy cập được dữ liệu', api: 'logout' },
-      ],
-    },
-    {
-      key: 'password', title: 'Đổi mật khẩu', req: 'R02',
-      actor: 'Khách hàng, Nhân viên thẩm định, Quản trị viên',
-      desc: 'Người dùng đổi mật khẩu đăng nhập của chính mình.',
-      trigger: 'Click vào tên tài khoản ở góc trên bên phải để mở trang Thông tin tài khoản',
-      pre: 'Người dùng đã đăng nhập',
-      post: 'Mật khẩu mới có hiệu lực, các phiên đăng nhập khác của tài khoản bị đăng xuất',
-      rules: [
-        'Mật khẩu mới dài từ 12 đến 128 ký tự và phải khác mật khẩu hiện tại.',
-        'Người dùng phải nhập đúng mật khẩu hiện tại.',
-        'Sau khi đổi, hệ thống giữ phiên hiện tại và hủy mọi phiên khác của tài khoản.',
-      ],
-      main: [
-        ['Người dùng', 'Click vào tên tài khoản ở góc trên bên phải'],
-        ['Hệ thống', 'Hiển thị trang Thông tin tài khoản gồm thông tin tài khoản và biểu mẫu Đổi mật khẩu'],
-        ['Người dùng', 'Nhập mật khẩu hiện tại, mật khẩu mới, nhập lại mật khẩu mới và click button Đổi mật khẩu'],
-        ['Hệ thống', 'Kiểm tra, lưu mật khẩu mới, đăng xuất các phiên khác và hiển thị "Đã đổi mật khẩu."'],
-      ],
-      alt: [],
-      fail: [
-        ['3a', 'Mật khẩu nhập lại khác mật khẩu mới', 'Mật khẩu nhập lại không khớp.'],
-        ['3b', 'Mật khẩu mới ngắn hơn 12 hoặc dài hơn 128 ký tự', 'Mật khẩu mới cần từ 12 đến 128 ký tự.'],
-        ['3c', 'Mật khẩu mới trùng mật khẩu hiện tại', 'Mật khẩu mới phải khác mật khẩu hiện tại.'],
-        ['3d', 'Mật khẩu hiện tại sai', 'Mật khẩu hiện tại không đúng.'],
-      ],
-      shots: [['profile', 'Trang thông tin tài khoản và đổi mật khẩu']],
-      fields: [
-        F('Họ và tên, Tên đăng nhập, Vai trò', 'Không', 'Label', 'Không', 'Theo tài khoản', 'N/A', 'Thông tin chỉ đọc của tài khoản đang đăng nhập'),
-        F('Mật khẩu hiện tại', 'Có', 'Password', 'Typing', 'Trống', '128', 'Mật khẩu đang dùng'),
-        F('Mật khẩu mới (12 đến 128 ký tự)', 'Có', 'Password', 'Typing', 'Trống', '128', 'Tối thiểu 12 ký tự, phải khác mật khẩu hiện tại'),
-        F('Nhập lại mật khẩu mới', 'Có', 'Password', 'Typing', 'Trống', '128', 'Phải trùng với Mật khẩu mới'),
-        F('Đổi mật khẩu', 'Có', 'Button', 'Click', 'Enable', 'N/A', 'Gửi yêu cầu đổi mật khẩu'),
-      ],
-      guide: {
-        intro: 'Người dùng nên đổi mật khẩu sau lần đăng nhập đầu tiên.',
-        steps: [
-          'Bấm vào tên tài khoản ở góc trên bên phải màn hình.',
-          'Tại khung "Đổi mật khẩu", nhập Mật khẩu hiện tại, Mật khẩu mới từ 12 đến 128 ký tự và Nhập lại mật khẩu mới.',
-          'Bấm "Đổi mật khẩu". Hệ thống báo "Đã đổi mật khẩu." và đăng xuất tài khoản ở các thiết bị khác.',
-        ],
-        shots: ['profile'],
-      },
-      tests: [
-        { ui: 'profile', name: 'Giao diện màn hình', steps: 'Bấm vào tên tài khoản ở góc trên bên phải', expect: 'Hiển thị trang Thông tin tài khoản với khung Hồ sơ tài khoản và khung Đổi mật khẩu' },
-        { name: 'Đổi mật khẩu thành công', steps: 'Nhập đúng mật khẩu hiện tại, mật khẩu mới hợp lệ, bấm Đổi mật khẩu', data: 'Mật khẩu hiện tại = "HousingDemo!2026"\nMật khẩu mới = "MatKhauMoi!2026"', expect: 'Hiển thị "Đã đổi mật khẩu.", đăng nhập lại bằng mật khẩu mới thành công', api: 'passwordOk' },
-        { name: 'Mật khẩu mới quá ngắn', steps: 'Nhập mật khẩu mới dưới 12 ký tự', data: 'Mật khẩu mới = "Ngan123"', expect: 'Hiển thị "Mật khẩu mới cần từ 12 đến 128 ký tự."', api: 'passwordShort' },
-        { name: 'Mật khẩu mới trùng mật khẩu cũ', steps: 'Nhập mật khẩu mới giống mật khẩu hiện tại', data: 'Mật khẩu mới = "HousingDemo!2026"', expect: 'Hiển thị "Mật khẩu mới phải khác mật khẩu hiện tại."', api: 'passwordSame' },
-        { name: 'Sai mật khẩu hiện tại', steps: 'Nhập sai mật khẩu hiện tại', data: 'Mật khẩu hiện tại = "SaiMatKhau!2026"', expect: 'Hiển thị "Mật khẩu hiện tại không đúng."', api: 'passwordWrong' },
-        { name: 'Nhập lại mật khẩu không khớp', steps: 'Nhập lại mật khẩu mới khác ô Mật khẩu mới, bấm Đổi mật khẩu', data: 'Mật khẩu mới = "MatKhauMoi!2026"\nNhập lại = "MatKhauKhac!2026"', expect: 'Hiển thị "Mật khẩu nhập lại không khớp.", không gửi yêu cầu', uiCheck: 'passwordMismatch' },
-      ],
-    },
-    {
-      key: 'notifications', title: 'Xem thông báo', req: 'R19',
-      actor: 'Khách hàng, Nhân viên thẩm định, Quản trị viên',
-      desc: 'Người dùng xem các thông báo về hồ sơ và yêu cầu hỗ trợ liên quan đến mình, mở nội dung liên quan và đánh dấu đã đọc.',
-      trigger: 'Click biểu tượng chuông ở góc trên bên phải hoặc mục Thông báo trên thanh điều hướng',
-      pre: 'Người dùng đã đăng nhập',
-      post: 'Thông báo được đánh dấu đã đọc, số thông báo chưa đọc giảm tương ứng',
-      rules: [
-        'Thông báo được tạo trong hệ thống khi hồ sơ hoặc yêu cầu hỗ trợ đổi trạng thái. Hệ thống không gửi SMS hay email.',
-        'Mỗi người dùng chỉ thấy thông báo của mình, tối đa 100 thông báo gần nhất.',
-        'Biểu tượng chuông hiển thị số thông báo chưa đọc, quá 99 thì hiện "99+".',
-        'Trang Tổng quan hiển thị 3 thông báo mới nhất.',
-      ],
-      main: [
-        ['Người dùng', 'Click biểu tượng chuông hoặc mục Thông báo'],
-        ['Hệ thống', 'Hiển thị Hộp thông báo, thông báo chưa đọc được tô nổi bật'],
-        ['Người dùng', 'Click button Mở ở một thông báo'],
-        ['Hệ thống', 'Đánh dấu thông báo đã đọc và chuyển đến hồ sơ hoặc yêu cầu hỗ trợ liên quan'],
-      ],
-      alt: [['3a', 'Người dùng', 'Click button Đánh dấu đã đọc, hệ thống đánh dấu và giữ nguyên trang']],
-      fail: [['2a', 'Chưa có thông báo nào', 'Chưa có thông báo']],
-      shots: [['notifications', 'Hộp thông báo']],
-      fields: [
-        F('Biểu tượng chuông', 'Có', 'Icon', 'Click', 'Số chưa đọc', 'N/A', 'Mở Hộp thông báo, huy hiệu đỏ là số thông báo chưa đọc'),
-        F('Thẻ thông báo', 'Có', 'Card', 'Không', 'Theo dữ liệu', 'N/A', 'Gồm tiêu đề, nội dung và thời điểm tạo'),
-        F('Mở', 'Không', 'Button', 'Click', 'Enable', 'N/A', 'Đánh dấu đã đọc và chuyển đến nội dung liên quan'),
-        F('Đánh dấu đã đọc', 'Không', 'Button', 'Click', 'Enable', 'N/A', 'Chỉ hiện với thông báo chưa đọc'),
-      ],
-      guide: {
-        intro: 'Hệ thống gửi thông báo trong ứng dụng mỗi khi hồ sơ hoặc yêu cầu hỗ trợ có thay đổi.',
-        steps: [
-          'Bấm biểu tượng chuông ở góc trên bên phải hoặc mục "Thông báo" trên thanh điều hướng.',
-          'Bấm "Mở" để đi đến hồ sơ hoặc yêu cầu hỗ trợ liên quan, hoặc bấm "Đánh dấu đã đọc".',
-        ],
-        shots: ['notifications'],
-      },
-      tests: [
-        { ui: 'notifications', name: 'Giao diện màn hình', steps: 'Bấm mục Thông báo trên thanh điều hướng', expect: 'Hiển thị Hộp thông báo với danh sách thông báo của tài khoản' },
-        { name: 'Nhận thông báo khi có kết quả sơ bộ', steps: 'Khách hàng nộp hồ sơ hợp lệ, sau đó mở Hộp thông báo', data: 'Hồ sơ mẫu đủ thông tin và giấy tờ', expect: 'Có thông báo "Đã có kết quả sơ bộ" kèm mã hồ sơ', api: 'notifyPrecheck' },
-        { name: 'Đánh dấu đã đọc', steps: 'Bấm Đánh dấu đã đọc ở một thông báo chưa đọc', data: 'Thông báo vừa nhận', expect: 'Thông báo chuyển sang đã đọc', api: 'notifyRead' },
       ],
     },
   ],

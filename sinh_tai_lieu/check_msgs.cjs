@@ -12,6 +12,10 @@ for (const g of groups) for (const f of g.funcs) {
   for (const [s, , msg] of f.fail) add(msg, `${g.key}.${f.key} ${s}`);
   for (const [, text] of [...f.main, ...f.alt.map(a => [a[1], a[2]])]) for (const m of text.matchAll(/"([^"]+[.?!])"/g)) add(m[1], `${g.key}.${f.key} main`);
 }
+for (const [key, { sections }] of Object.entries(require('./spec/srs_sections.cjs'))) for (const s of sections.filter(s => s.main)) {
+  for (const [step, , msg] of s.fail) add(msg, `srs.${key}.${s.title} ${step}`);
+  for (const text of [s.trigger, ...s.main.map(m => m[1]), ...s.alt.map(a => a[2])]) for (const m of text.matchAll(/"([^"]+[.?!])"/g)) add(m[1], `srs.${key}.${s.title} main`);
+}
 const missing = [...messages].filter(([msg]) => !pattern(msg).test(source));
 console.log('messages', messages.size, 'found', messages.size - missing.length);
 for (const [msg, where] of missing) console.log('MISSING', JSON.stringify(msg), where.join(', '));

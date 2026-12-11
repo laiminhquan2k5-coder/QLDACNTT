@@ -32,12 +32,12 @@ const bullet = t => para(run(t), { style: 'ListParagraph', numId: 21, jc: 'both'
 const label = t => para(run(t, { b: true }), { keepNext: true });
 
 function heading(level, t) {
-  if (level === 1) return `<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="3"/></w:numPr><w:jc w:val="center"/></w:pPr>${run(t.toUpperCase())}</w:p>`;
+  if (level === 1) return `<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:pageBreakBefore/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="3"/></w:numPr><w:jc w:val="center"/></w:pPr>${run(t.toUpperCase())}</w:p>`;
   return para(run(t), { style: `Heading${level}` });
 }
 
 function caption(kind, t) {
-  return `<w:p><w:pPr><w:pStyle w:val="Caption"/><w:jc w:val="center"/><w:rPr><w:b/><w:bCs/><w:color w:val="000000"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:pPr>` +
+  return `<w:p><w:pPr><w:pStyle w:val="Caption"/><w:jc w:val="center"/></w:pPr>` +
     `<w:r><w:t xml:space="preserve">${kind} </w:t></w:r><w:fldSimple w:instr=" SEQ ${kind} \\* ARABIC "><w:r><w:rPr><w:noProof/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>` +
     `<w:r><w:t xml:space="preserve">: ${esc(t)}</w:t></w:r></w:p>`;
 }
@@ -56,7 +56,8 @@ function table(widths, rows, { headerRows = 1, size = 24 } = {}) {
       const width = widths.slice(col, col + span).reduce((a, b) => a + b, 0);
       col += span;
       const tcPr = `<w:tcW w:w="${width}" w:type="dxa"/>` + (span > 1 ? `<w:gridSpan w:val="${span}"/>` : '') +
-        (c.merge === 'restart' ? '<w:vMerge w:val="restart"/>' : c.merge === 'continue' ? '<w:vMerge/>' : '');
+        (c.merge === 'restart' ? '<w:vMerge w:val="restart"/>' : c.merge === 'continue' ? '<w:vMerge/>' : '') +
+        (isHeader ? '<w:shd w:val="clear" w:color="auto" w:fill="EDEDED"/>' : '');
       const lines = c.merge === 'continue' ? [''] : String(c.text ?? '').split('\n');
       const bold = c.b ?? isHeader;
       const jc = c.jc ?? (isHeader ? 'center' : 'left');
