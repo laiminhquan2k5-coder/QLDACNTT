@@ -135,6 +135,7 @@ for (const [title, items] of meta.srs.nfr) out.push(D.heading(2, title), ...item
 
 D.writeDocx({
   workDir: path.join(os.tmpdir(), 'qldacntt_srs'), outFile, coverTitle: meta.srs.coverTitle, date: meta.date,
+  members: meta.members, memberWork: meta.srs.memberWork,
   lists: ['figures', 'tables'], content: out, images: doc.images, tocLevels: 4,
 });
 console.log('sections', groups.reduce((a, g) => a + g.funcs.length, 0), 'left out', unplaced.join(' ') || 'none', 'images', doc.images.length, 'captions', captions.size, 'messages', messages.size);

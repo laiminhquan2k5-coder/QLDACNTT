@@ -38,6 +38,7 @@ for (const g of groups) {
 
 D.writeDocx({
   workDir: path.join(os.tmpdir(), 'qldacntt_guide'), outFile, coverTitle: meta.guide.coverTitle, date: meta.date,
+  members: meta.members, memberWork: meta.guide.memberWork,
   lists: ['figures'], content: out, images: doc.images, tocLevels: 2,
 });
 console.log('functions', groups.reduce((a, g) => a + g.funcs.length, 0), 'images', doc.images.length);

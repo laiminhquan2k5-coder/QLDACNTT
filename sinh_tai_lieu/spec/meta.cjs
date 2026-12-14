@@ -2,8 +2,22 @@
 module.exports = {
   system: 'HousingLoanChecker',
   date: 'Hà Nội, Tháng 12 Năm 2026',
+  members: [
+    { id: '26A4042135', name: 'Lại Minh Quân' },
+    { id: '26A4041215', name: 'Phùng Gia Bảo' },
+    { id: '26A4041645', name: 'Ngô Quang Mạnh' },
+    { id: '26A4042144', name: 'Phạm Hà Thu' },
+    { id: '26A4010625', name: 'Đỗ Phương Dung' },
+  ],
   srs: {
     coverTitle: 'TÀI LIỆU: ĐẶC TẢ NGHIỆP VỤ PHẦN MỀM (SRS)',
+    memberWork: [
+      'Làm nội dung mục 2.1.1, 2.1.2, 2.3.1, 2.3.2',
+      'Làm nội dung mục 2.2.6, 2.3.5, 2.4.4 về hỗ trợ khách hàng, mục 2.5',
+      'Làm nội dung mục 2.4.1 đến 2.4.3, mục 2.4.5',
+      'Làm nội dung mục 2.2.1 đến 2.2.5, làm word',
+      'Làm nội dung Chương 1, mục 2.1.3, 2.3.3, 2.3.4, chương 3',
+    ],
     intro: [
       {
         title: 'Mục đích tài liệu',
@@ -58,6 +72,13 @@ module.exports = {
   },
   guide: {
     coverTitle: 'TÀI LIỆU: HƯỚNG DẪN SỬ DỤNG HỆ THỐNG',
+    memberWork: [
+      'Làm nội dung mục 4.3 đến 4.5',
+      'Làm nội dung mục 3.12, 4.8, 4.9, 5.10 về hỗ trợ khách hàng',
+      'Làm nội dung mục 5.1 đến 5.9',
+      'Làm nội dung mục 3.1 đến 3.11, làm word',
+      'Làm nội dung Chương 1, chương 2, mục 4.1, 4.2, 4.6, 4.7',
+    ],
     intro: [
       'HousingLoanChecker là cổng tiền thẩm định hồ sơ vay mua nhà trực tuyến. Khách hàng lập hồ sơ, tải giấy tờ và biết ngay hồ sơ có đạt các tiêu chí tài chính sơ bộ hay không. Nhân viên thẩm định tiếp nhận hồ sơ đạt sơ bộ, đối chiếu giấy tờ và phát hành báo cáo tiền thẩm định. Quản trị viên quản lý tài khoản, phân quyền và các tham số nghiệp vụ.',
       'Tài liệu hướng dẫn từng thao tác theo vai trò người dùng. Mỗi mục gồm phần giới thiệu ngắn, các bước thao tác và hình minh họa. Chữ trong dấu ngoặc kép là tên nút hoặc tên mục hiển thị trên màn hình. Kết quả tiền thẩm định là kết quả mô phỏng, không phải quyết định cấp tín dụng hay cam kết giải ngân.',

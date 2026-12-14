@@ -72,6 +72,12 @@ function table(widths, rows, { headerRows = 1, size = 24 } = {}) {
     `<w:tblGrid>${grid}</w:tblGrid>${xmlRows}</w:tbl>`;
 }
 
+// The member evaluation table after the cover pages, with the same columns as the one in the QLDA document.
+function memberTable(members, work) {
+  const rows = members.map((m, i) => [{ text: String(i + 1), jc: 'center' }, { text: m.id, jc: 'center' }, m.name, work[i], { text: '20%', jc: 'center' }, '']);
+  return table([750, 1500, 1900, 2861, 1200, 850], [['STT', 'Mã sinh viên', 'Họ và tên', 'Công việc', 'Mức độ đóng góp', 'Chữ ký'], ...rows]);
+}
+
 function pngSize(file) {
   const b = fs.readFileSync(file);
   if (b.readUInt32BE(12) !== 0x49484452) throw new Error(`not a PNG: ${file}`);
@@ -147,7 +153,7 @@ function zipDirectory(dir, outFile) {
 }
 
 // lists: which front-matter lists follow MỤC LỤC, among 'figures' and 'tables'.
-function writeDocx({ workDir, outFile, coverTitle, date, lists, content, images, tocLevels }) {
+function writeDocx({ workDir, outFile, coverTitle, date, members, memberWork, lists, content, images, tocLevels }) {
   fs.rmSync(workDir, { recursive: true, force: true });
   fs.mkdirSync(workDir, { recursive: true });
   // Windows tar (bsdtar) unpacks zip files but cannot open a path with Vietnamese letters, so it gets a local copy by an ASCII name.
@@ -167,10 +173,13 @@ function writeDocx({ workDir, outFile, coverTitle, date, lists, content, images,
   const tablesHeading = indexOf(/^DANH MỤC BẢNG BIỂU$/, figuresHeading + 1);
   const firstChapter = indexOf(/^TÌM HIỂU YÊU CẦU NGƯỜI DÙNG$/, tablesHeading + 1);
 
+  const isMemberTable = b => b.kind === 'tbl' && text(b.xml).startsWith('STTMã sinh viênHọ và tênCông việc');
+  if (blocks.slice(0, tocHeading).filter(isMemberTable).length !== 1) throw new Error('expected one member evaluation table on the template cover');
   const cover = blocks.slice(0, tocHeading).map(b => {
     const t = text(b.xml);
     if (t === 'TÀI LIỆU: PHÂN TÍCH THIẾT KẾ HỆ THỐNG') return setParagraphText(b.xml, coverTitle);
     if (/^Hà Nội, Tháng/.test(t)) return setParagraphText(b.xml, date);
+    if (isMemberTable(b)) return memberTable(members, memberWork);
     return b.xml;
   });
   const front = [blocks[tocHeading].xml, fieldParagraph('TOC1', `TOC \\o "1-${tocLevels}" \\h \\z \\u`)];
@@ -203,4 +212,4 @@ function writeDocx({ workDir, outFile, coverTitle, date, lists, content, images,
   zipDirectory(workDir, outFile);
 }
 
-module.exports = { esc, lowerFirst, run, para, bodyText, bullet, label, heading, caption, table, createDocument, writeDocx, TEXT_WIDTH };
+module.exports = { esc, lowerFirst, run, para, bodyText, bullet, label, heading, caption, table, memberTable, createDocument, writeDocx, TEXT_WIDTH };
