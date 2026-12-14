@@ -364,7 +364,7 @@ module.exports = {
         'Yêu cầu không gắn hồ sơ đang thẩm định nằm ở hàng đợi chung, nhân viên bấm Tiếp nhận để nhận xử lý.',
         'Tin nhắn có phạm vi Công khai cho khách hàng hoặc Nội bộ. Khách hàng không thấy tin nội bộ.',
         'Chỉ chuyển sang Chờ khách hàng sau khi đã gửi câu hỏi công khai. Khách hàng nhắn lại thì yêu cầu về Đang xử lý.',
-        'Đánh dấu đã giải quyết cần đã có phản hồi công khai hoặc có lý do, và không còn lượt chuyển tiếp đang chờ.',
+        'Đánh dấu đã giải quyết cần có lý do, đã có phản hồi công khai và không còn lượt chuyển tiếp đang chờ.',
       ],
       main: [
         [A, 'Click mục Yêu cầu hỗ trợ, click button Tiếp nhận ở một yêu cầu Mới và đồng ý "Nhận xử lý yêu cầu hỗ trợ này?"'],
@@ -380,7 +380,8 @@ module.exports = {
         ['1a', 'Yêu cầu vừa được nhân viên khác nhận', 'Trạng thái yêu cầu không cho phép thao tác này.'],
         ['3a', 'Bỏ trống nội dung tin nhắn', 'Vui lòng nhập nội dung tin nhắn.'],
         ['5c', 'Chờ khách hàng khi chưa gửi câu hỏi công khai', 'Hãy gửi câu hỏi công khai trước khi chờ khách hàng.'],
-        ['5d', 'Giải quyết khi chưa trả lời và không có lý do', 'Cần có phản hồi công khai hoặc lý do giải quyết.'],
+        ['5d', 'Bỏ trống lý do giải quyết', 'Vui lòng nhập lý do.'],
+        ['5e', 'Giải quyết khi chưa trả lời công khai', 'Cần có phản hồi công khai trước khi giải quyết.'],
       ],
       shots: [['n_support_list', 'Danh sách yêu cầu hỗ trợ của nhân viên thẩm định'], ['n_support_detail', 'Chi tiết yêu cầu hỗ trợ phía nhân viên thẩm định']],
       fields: [
@@ -390,7 +391,7 @@ module.exports = {
         F('Ai có thể xem?', 'Có', 'Dropdown', 'Select', 'Công khai cho khách hàng', 'N/A', 'Công khai cho khách hàng hoặc Nội bộ'),
         F('Nội dung tin nhắn', 'Có', 'Textarea', 'Typing', 'Trống', '4.000', 'Không gửi CCCD, mật khẩu, OTP'),
         F('Chờ khách phản hồi', 'Không', 'Button', 'Click', 'Hiện sau phản hồi đầu tiên', 'N/A', 'Chuyển sang Chờ khách hàng'),
-        F('Lý do, Giải quyết yêu cầu', 'Không', 'Textarea, Button', 'Typing, Click', 'Trống', '1.000', 'Đóng yêu cầu'),
+        F('Lý do, Giải quyết yêu cầu', 'Có', 'Textarea, Button', 'Typing, Click', 'Trống', '1.000', 'Đóng yêu cầu'),
         F('Lịch sử xử lý', 'Có', 'Timeline', 'Không', 'Theo dữ liệu', 'N/A', 'Đã tạo, Đã tiếp nhận, Đã trả lời và các bước khác'),
       ],
       guide: {

@@ -72,6 +72,6 @@ module.exports = {
   test: {
     coverTitle: 'TÀI LIỆU: KỊCH BẢN KIỂM THỬ CHỨC NĂNG',
     version: 'PHIÊN BẢN TÀI LIỆU: 1.0',
-    tester: 'Đỗ Phương Dung',
+    testers: { common: 'Lại Minh Quân', customer: 'Phạm Hà Thu', appraiser: 'Đỗ Phương Dung', admin: 'Ngô Quang Mạnh', support: 'Phùng Gia Bảo' },
   },
 };

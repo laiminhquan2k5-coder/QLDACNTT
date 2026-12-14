@@ -156,8 +156,9 @@ function addFunctionSheet(wb, code, func) {
       const code = `TC${String(++n).padStart(2, '0')}`;
       styleRow(list.addRow([code, `${f.title} (${f.req})`, '', '', '']), 5, { bold: true });
       const { listed, count } = addFunctionSheet(wb, code, f);
+      const tester = meta.test.testers[f.req === 'R20' ? 'support' : g.key];
       for (const [id, content, status] of listed) {
-        const r = list.addRow([id, '', content, meta.test.tester, status]);
+        const r = list.addRow([id, '', content, tester, status]);
         styleRow(r, 5);
         styleStatus(r.getCell(5));
       }

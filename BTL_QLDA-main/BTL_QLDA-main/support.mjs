@@ -15,9 +15,9 @@ export function initSupport(db) {
       code TEXT GENERATED ALWAYS AS (
         'HLC-SUP-' || substr(created_at, 1, 4) || substr(created_at, 6, 2) || '-' || printf('%06d', id)
       ) STORED UNIQUE,
-      customer_id NOT NULL REFERENCES users(id),
-      application_id REFERENCES applications(id) ON DELETE SET NULL,
-      assignee_id REFERENCES users(id),
+      customer_id INTEGER NOT NULL REFERENCES users(id),
+      application_id INTEGER REFERENCES applications(id) ON DELETE SET NULL,
+      assignee_id INTEGER REFERENCES users(id),
       subject TEXT NOT NULL,
       category TEXT NOT NULL CHECK (category IN (${sqlEnum(categories)})),
       priority TEXT NOT NULL DEFAULT 'NORMAL' CHECK (priority IN ('NORMAL', 'HIGH')),
@@ -31,7 +31,7 @@ export function initSupport(db) {
     CREATE TABLE IF NOT EXISTS support_messages (
       id INTEGER PRIMARY KEY,
       ticket_id INTEGER NOT NULL REFERENCES support_tickets(id),
-      sender_id NOT NULL REFERENCES users(id),
+      sender_id INTEGER NOT NULL REFERENCES users(id),
       body TEXT NOT NULL,
       visibility TEXT NOT NULL CHECK (visibility IN ('PUBLIC', 'INTERNAL')),
       client_message_id TEXT,
@@ -41,8 +41,8 @@ export function initSupport(db) {
     CREATE TABLE IF NOT EXISTS support_forwards (
       id INTEGER PRIMARY KEY,
       ticket_id INTEGER NOT NULL REFERENCES support_tickets(id),
-      sender_id NOT NULL REFERENCES users(id),
-      receiver_id NOT NULL REFERENCES users(id),
+      sender_id INTEGER NOT NULL REFERENCES users(id),
+      receiver_id INTEGER NOT NULL REFERENCES users(id),
       category TEXT NOT NULL CHECK (category IN ('APPRAISAL', 'TECHNICAL')),
       reason TEXT NOT NULL,
       body TEXT NOT NULL,
@@ -57,12 +57,12 @@ export function initSupport(db) {
     CREATE TABLE IF NOT EXISTS support_history (
       id INTEGER PRIMARY KEY,
       ticket_id INTEGER NOT NULL REFERENCES support_tickets(id),
-      actor_id REFERENCES users(id),
+      actor_id INTEGER REFERENCES users(id),
       action TEXT NOT NULL,
       from_status TEXT,
       to_status TEXT NOT NULL,
-      from_assignee_id REFERENCES users(id),
-      to_assignee_id REFERENCES users(id),
+      from_assignee_id INTEGER REFERENCES users(id),
+      to_assignee_id INTEGER REFERENCES users(id),
       visibility TEXT NOT NULL CHECK (visibility IN ('PUBLIC', 'INTERNAL')),
       reason TEXT,
       at TEXT NOT NULL
@@ -250,7 +250,7 @@ function mutate(ctx, actor, id, action, input, at) {
   const conflict = () => fail(409, 'Trạng thái yêu cầu không cho phép thao tác này.');
   const keyConflict = () => fail(409, 'Mã gửi lại đã được sử dụng cho nội dung khác.');
   const notFound = () => fail(404, 'Không tìm thấy yêu cầu hỗ trợ.');
-  const field = (value, label, max = 5000, optional = false) => text(value, label, max, fail, optional);
+  const field = (value, label, max = 4000, optional = false) => text(value, label, max, fail, optional);
   const ticketResult = ticketId => ({ ticket: projectTicket(db.prepare(`${ticketQuery} WHERE t.id = ?`).get(ticketId), isCustomer) });
   const log = (event, ticketId) => audit(actor.id, `SUPPORT_${event}`, `support:${ticketId}`);
 
@@ -349,7 +349,7 @@ function mutate(ctx, actor, id, action, input, at) {
       const category = input.category;
       if (category !== 'TECHNICAL') fail(400, 'Chỉ chuyển câu hỏi kỹ thuật cho quản trị viên. Câu hỏi nghiệp vụ do nhân viên thẩm định tự trả lời.');
       const receiver = db.prepare('SELECT id FROM users WHERE id = ?').get(externalId(input.receiverId, 'Người nhận', fail));
-      const reason = field(input.reason, 'Lý do chuyển tiếp', 1000);
+      const reason = field(input.reason, 'Lý do chuyển tiếp', 500);
       const body = field(input.body, 'Nội dung chuyển tiếp');
       const key = field(input.requestId, 'requestId', 128);
       const previous = db.prepare('SELECT * FROM support_forwards WHERE sender_id = ? AND request_id = ?').get(actor.id, key);
@@ -367,17 +367,17 @@ function mutate(ctx, actor, id, action, input, at) {
       return ticketResult(id);
     }
     case 'resolve': {
-      const reason = field(input.reason, 'Lý do giải quyết', 1000, true);
+      const reason = field(input.reason, 'Lý do giải quyết', 1000);
       if (ticket.status === 'RESOLVED') return ticketResult(id);
       if (!['IN_PROGRESS', 'WAITING_CUSTOMER'].includes(ticket.status) || pending(db, id)) conflict();
-      if (!ticket.first_reply_at && !reason) fail(400, 'Cần có phản hồi công khai hoặc lý do giải quyết.');
+      if (!ticket.first_reply_at) fail(400, 'Cần có phản hồi công khai trước khi giải quyết.');
       setState(db, ticket, 'RESOLVED');
       addHistory(db, ticket, actor.id, 'RESOLVED', at, { status: 'RESOLVED', reason });
       log('RESOLVED', id);
       return ticketResult(id);
     }
     case 'reopen': {
-      const reason = field(input.reason, 'Lý do mở lại', 1000, true);
+      const reason = field(input.reason, 'Lý do mở lại', 1000);
       if (ticket.status !== 'RESOLVED') conflict();
       const assignee = activeUser(db, ticket.assignee_id, APPRAISER)?.id ?? null;
       const status = assignee === null ? 'NEW' : 'IN_PROGRESS';

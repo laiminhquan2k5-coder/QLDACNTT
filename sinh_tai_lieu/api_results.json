@@ -2,541 +2,541 @@
  {
   "id": "loginOk",
   "pass": true,
-  "ms": 882
+  "ms": 855
  },
  {
   "id": "loginWrongPassword",
   "pass": true,
-  "ms": 882
+  "ms": 854
  },
  {
   "id": "loginUnknown",
   "pass": true,
-  "ms": 880
+  "ms": 851
  },
  {
   "id": "loginLocked",
   "pass": true,
-  "ms": 995
+  "ms": 955
  },
  {
   "id": "loginRateLimit",
   "pass": true,
-  "ms": 1819
+  "ms": 1803
  },
  {
   "id": "logout",
   "pass": true,
-  "ms": 893
+  "ms": 864
  },
  {
   "id": "createOk",
   "pass": true,
-  "ms": 763
+  "ms": 787
  },
  {
   "id": "createInactive",
   "pass": true,
-  "ms": 826
+  "ms": 836
  },
  {
   "id": "personalOk",
   "pass": true,
-  "ms": 767
+  "ms": 796
  },
  {
   "id": "personalCccd",
   "pass": true,
-  "ms": 808
+  "ms": 819
  },
  {
   "id": "personalDates",
   "pass": true,
-  "ms": 798
+  "ms": 738
  },
  {
   "id": "personalEmail",
   "pass": true,
-  "ms": 821
+  "ms": 677
  },
  {
   "id": "personalVersion",
   "pass": true,
-  "ms": 803
+  "ms": 729
  },
  {
   "id": "loanOk",
   "pass": true,
-  "ms": 786
+  "ms": 729
  },
  {
   "id": "loanZero",
   "pass": true,
-  "ms": 835
+  "ms": 754
  },
  {
   "id": "loanMonths",
   "pass": true,
-  "ms": 757
+  "ms": 749
  },
  {
   "id": "loanOverPrice",
   "pass": true,
-  "ms": 789
+  "ms": 687
  },
  {
   "id": "financeOk",
   "pass": true,
-  "ms": 807
+  "ms": 529
  },
  {
   "id": "financeNegative",
   "pass": true,
-  "ms": 865
+  "ms": 673
  },
  {
   "id": "financeChecklist",
   "pass": true,
-  "ms": 824
+  "ms": 688
  },
  {
   "id": "propertyOk",
   "pass": true,
-  "ms": 846
+  "ms": 718
  },
  {
   "id": "propertyArea",
   "pass": true,
-  "ms": 837
+  "ms": 707
  },
  {
   "id": "propertyWrongType",
   "pass": true,
-  "ms": 801
+  "ms": 694
  },
  {
   "id": "propertyPaid",
   "pass": true,
-  "ms": 751
+  "ms": 598
  },
  {
   "id": "docOk",
   "pass": true,
-  "ms": 773
+  "ms": 485
  },
  {
   "id": "docReplace",
   "pass": true,
-  "ms": 803
+  "ms": 687
  },
  {
   "id": "docFake",
   "pass": true,
-  "ms": 804
+  "ms": 692
  },
  {
   "id": "docLarge",
   "pass": true,
-  "ms": 787
+  "ms": 713
  },
  {
   "id": "docNotInList",
   "pass": true,
-  "ms": 808
+  "ms": 715
  },
  {
   "id": "submitMissing",
   "pass": true,
-  "ms": 793
+  "ms": 534
  },
  {
   "id": "submitPassed",
   "pass": true,
-  "ms": 919
+  "ms": 638
  },
  {
   "id": "submitFailed",
   "pass": true,
-  "ms": 924
+  "ms": 651
  },
  {
   "id": "submitIncomplete",
   "pass": true,
-  "ms": 921
+  "ms": 1025
  },
  {
   "id": "precheckMath",
   "pass": true,
-  "ms": 933
+  "ms": 1016
  },
  {
   "id": "precheckContinue",
   "pass": true,
-  "ms": 924
+  "ms": 999
  },
  {
   "id": "precheckRevise",
   "pass": true,
-  "ms": 620
+  "ms": 905
  },
  {
   "id": "precheckContinueFailed",
   "pass": true,
-  "ms": 708
+  "ms": 718
  },
  {
   "id": "resubmitOk",
   "pass": true,
-  "ms": 873
+  "ms": 881
  },
  {
   "id": "resubmitUnchanged",
   "pass": true,
-  "ms": 861
+  "ms": 1107
  },
  {
   "id": "resubmitOther",
   "pass": true,
-  "ms": 873
+  "ms": 1083
  },
  {
   "id": "trackOwn",
   "pass": true,
-  "ms": 799
+  "ms": 1009
  },
  {
   "id": "trackOther",
   "pass": true,
-  "ms": 736
+  "ms": 983
  },
  {
   "id": "trackHistory",
   "pass": true,
-  "ms": 602
+  "ms": 1014
  },
  {
   "id": "reportPdf",
   "pass": true,
-  "ms": 932
+  "ms": 1014
  },
  {
   "id": "reportMissing",
   "pass": true,
-  "ms": 848
+  "ms": 986
  },
  {
   "id": "supportOk",
   "pass": true,
-  "ms": 737
+  "ms": 846
  },
  {
   "id": "supportRouted",
   "pass": true,
-  "ms": 856
+  "ms": 968
  },
  {
   "id": "supportEmpty",
   "pass": true,
-  "ms": 579
+  "ms": 808
  },
  {
   "id": "supportOtherApp",
   "pass": true,
-  "ms": 706
+  "ms": 870
  },
  {
   "id": "claimOk",
   "pass": true,
-  "ms": 667
+  "ms": 755
  },
  {
   "id": "claimTaken",
   "pass": true,
-  "ms": 857
+  "ms": 920
  },
  {
   "id": "claimOtherDetail",
   "pass": true,
-  "ms": 871
+  "ms": 941
  },
  {
   "id": "reviewDocsOk",
   "pass": true,
-  "ms": 820
+  "ms": 835
  },
  {
   "id": "reviewDocsMissing",
   "pass": true,
-  "ms": 805
+  "ms": 872
  },
  {
   "id": "reviewDocsFailedEligible",
   "pass": true,
-  "ms": 716
+  "ms": 863
  },
  {
   "id": "areaNoteMissing",
   "pass": true,
-  "ms": 702
+  "ms": 676
  },
  {
   "id": "appraisedLtv",
   "pass": true,
-  "ms": 807
+  "ms": 826
  },
  {
   "id": "appraisedZero",
   "pass": true,
-  "ms": 858
+  "ms": 835
  },
  {
   "id": "financeAreaOk",
   "pass": true,
-  "ms": 851
+  "ms": 875
  },
  {
   "id": "staffEditDenied",
   "pass": true,
-  "ms": 849
+  "ms": 847
  },
  {
   "id": "outcomeNoReason",
   "pass": true,
-  "ms": 830
+  "ms": 853
  },
  {
   "id": "finalizeIncomplete",
   "pass": true,
-  "ms": 800
+  "ms": 833
  },
  {
   "id": "finalizeOk",
   "pass": true,
-  "ms": 654
+  "ms": 717
  },
  {
   "id": "finalizeOpenSupplement",
   "pass": true,
-  "ms": 896
+  "ms": 777
  },
  {
   "id": "supplementOk",
   "pass": true,
-  "ms": 858
+  "ms": 868
  },
  {
   "id": "supplementEmpty",
   "pass": true,
-  "ms": 863
+  "ms": 797
  },
  {
   "id": "supplementDue",
   "pass": true,
-  "ms": 848
+  "ms": 843
  },
  {
   "id": "supplementAccept",
   "pass": true,
-  "ms": 768
+  "ms": 857
  },
  {
   "id": "publishOk",
   "pass": true,
-  "ms": 895
+  "ms": 747
  },
  {
   "id": "publishTwice",
   "pass": true,
-  "ms": 881
+  "ms": 775
  },
  {
   "id": "publishNotConfirmed",
   "pass": true,
-  "ms": 812
+  "ms": 932
  },
  {
   "id": "publishOther",
   "pass": true,
-  "ms": 859
+  "ms": 976
  },
  {
   "id": "ticketClaim",
   "pass": true,
-  "ms": 751
+  "ms": 863
  },
  {
   "id": "ticketInternal",
   "pass": true,
-  "ms": 689
+  "ms": 864
  },
  {
   "id": "ticketWaitEarly",
   "pass": true,
-  "ms": 562
+  "ms": 706
  },
  {
   "id": "ticketResolve",
   "pass": true,
-  "ms": 724
+  "ms": 642
  },
  {
   "id": "ticketReopen",
   "pass": true,
-  "ms": 753
+  "ms": 696
  },
  {
   "id": "forwardOk",
   "pass": true,
-  "ms": 837
+  "ms": 723
  },
  {
   "id": "forwardBusiness",
   "pass": true,
-  "ms": 824
+  "ms": 740
  },
  {
   "id": "forwardTwice",
   "pass": true,
-  "ms": 793
+  "ms": 688
  },
  {
   "id": "userCreateOk",
   "pass": true,
-  "ms": 674
+  "ms": 709
  },
  {
   "id": "userCreateDup",
   "pass": true,
-  "ms": 572
+  "ms": 621
  },
  {
   "id": "userCreateShort",
   "pass": true,
-  "ms": 667
+  "ms": 506
  },
  {
   "id": "userSelfRole",
   "pass": true,
-  "ms": 660
+  "ms": 665
  },
  {
   "id": "userBusyRole",
   "pass": true,
-  "ms": 851
+  "ms": 813
  },
  {
   "id": "userLock",
   "pass": true,
-  "ms": 789
+  "ms": 734
  },
  {
   "id": "userLockSelf",
   "pass": true,
-  "ms": 605
+  "ms": 459
  },
  {
   "id": "permRoleRevoke",
   "pass": true,
-  "ms": 975
+  "ms": 885
  },
  {
   "id": "permAccountRevoke",
   "pass": true,
-  "ms": 981
+  "ms": 935
  },
  {
   "id": "permAccountInvalid",
   "pass": true,
-  "ms": 570
+  "ms": 458
  },
  {
   "id": "auditCreateUser",
   "pass": true,
-  "ms": 619
+  "ms": 614
  },
  {
   "id": "auditLoginFailed",
   "pass": true,
-  "ms": 629
+  "ms": 615
  },
  {
   "id": "auditByAccount",
   "pass": true,
-  "ms": 729
+  "ms": 721
  },
  {
   "id": "loanTypeOff",
   "pass": true,
-  "ms": 588
+  "ms": 568
  },
  {
   "id": "loanTypeLast",
   "pass": true,
-  "ms": 581
+  "ms": 494
  },
  {
   "id": "checklistAdd",
   "pass": true,
-  "ms": 673
+  "ms": 585
  },
  {
   "id": "checklistBadCode",
   "pass": true,
-  "ms": 644
+  "ms": 589
  },
  {
   "id": "checklistDup",
   "pass": true,
-  "ms": 578
+  "ms": 596
  },
  {
   "id": "criteriaSave",
   "pass": true,
-  "ms": 684
+  "ms": 646
  },
  {
   "id": "criteriaRange",
   "pass": true,
-  "ms": 571
+  "ms": 537
  },
  {
   "id": "criteriaDsr",
   "pass": true,
-  "ms": 549
+  "ms": 533
  },
  {
   "id": "adminMasked",
   "pass": true,
-  "ms": 729
+  "ms": 594
  },
  {
   "id": "adminReadonly",
   "pass": true,
-  "ms": 708
+  "ms": 619
  },
  {
   "id": "adminNoDocument",
   "pass": true,
-  "ms": 695
+  "ms": 642
  },
  {
   "id": "dashboardCounts",
   "pass": true,
-  "ms": 1369
+  "ms": 1290
  },
  {
   "id": "dashboardDenied",
   "pass": true,
-  "ms": 657
+  "ms": 546
  },
  {
   "id": "forwardRespond",
   "pass": true,
-  "ms": 760
+  "ms": 606
  },
  {
   "id": "forwardCancelled",
   "pass": true,
-  "ms": 581
+  "ms": 569
  }
 ]

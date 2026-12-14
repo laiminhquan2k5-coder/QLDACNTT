@@ -28,6 +28,23 @@ test('zero rate, missing input and zero income remain distinct',()=>{
   assert.equal(zero.metrics.dti,null); assert.equal(zero.outcome,'INCOMPLETE');
 });
 
+test('suggested loan leaves room for the minimum equity within the house price',()=>{
+  const form=sampleForm(type);form.property.value=3500000000;form.loan.amount=2400000000;form.loan.equity=600000000;form.finance.income=200000000;
+  const {maxLoan,minEquity}=assess(form,rules).suggestion;
+  assert.ok(maxLoan+minEquity<=form.loan.price,JSON.stringify({maxLoan,minEquity}));
+});
+
+test('loan plus equity above the house price fails validation',async t=>{
+  const {login}=await start(t);
+  const customer=await login('customer01');
+  const created=(await customer('/api/applications','POST',{type})).data.application;
+  const form=sampleForm(type);form.loan.amount=2400000000;form.loan.equity=1200000000;
+  const patched=await customer(`/api/applications/${created.id}`,'PATCH',{version:created.version,...form});
+  assert.equal(patched.status,200,JSON.stringify(patched.data));
+  const checked=await customer(`/api/applications/${created.id}/validate`,'POST',{});
+  assert.ok(checked.data.errors.includes('Khoản vay và vốn tự có không được vượt giá nhà.'),JSON.stringify(checked.data.errors));
+});
+
 test('loan flow: validation, ownership, concurrent claim, supplement, review, private report',async t=>{
   const {call,login}=await start(t);
   assert.equal((await call('/api/me')).status,401);
@@ -158,11 +175,11 @@ test('appraiser area scoring, supplement deadline and admin read-only access',as
   const customer=await login('customer01'), appraiser=await login('appraisal01'), admin=await login('admin01');
   const {a,checks}=await readyForReview(customer,appraiser);
   const failedArea={...passedAreas,PROPERTY_LEGAL:{status:'FAILED',note:''}};
-  assert.equal((await appraiser(`${a}/review`,'POST',{checks,areas:failedArea,outcome:'NOT_ELIGIBLE',overrideReason:'Pháp lý chưa rõ'})).status,400);
+  assert.equal((await appraiser(`${a}/review`,'POST',{checks,areas:failedArea,outcome:'NOT_ELIGIBLE',overrideReason:'Pháp lý chưa rõ',note:'Cần làm rõ pháp lý.'})).status,400);
   failedArea.PROPERTY_LEGAL.note='Giấy chứng nhận chưa khớp.';
-  assert.equal((await appraiser(`${a}/review`,'POST',{checks,areas:failedArea,outcome:'ELIGIBLE'})).status,400);
+  assert.equal((await appraiser(`${a}/review`,'POST',{checks,areas:failedArea,outcome:'ELIGIBLE',note:'Đạt.'})).status,400);
   const partial={...passedAreas,FINANCIAL:{status:'NOT_CHECKED',note:''}};
-  assert.equal((await appraiser(`${a}/review`,'POST',{checks,areas:partial,outcome:'ELIGIBLE'})).status,200);
+  assert.equal((await appraiser(`${a}/review`,'POST',{checks,areas:partial,outcome:'ELIGIBLE',note:'Đạt.'})).status,200);
   assert.equal((await appraiser(`${a}/finalize`,'POST',{})).status,409);
   assert.equal((await appraiser(`${a}/supplement`,'POST',{items:[{key:'finance.income',reason:'Đối chiếu'}],dueDate:'2020-01-01'})).status,400);
   const due=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(Date.now()+7*864e5));

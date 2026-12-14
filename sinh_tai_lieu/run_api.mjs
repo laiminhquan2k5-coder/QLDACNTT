@@ -345,7 +345,7 @@ const checks = {
     assert.equal(ok(await q(`/api/support/${t.id}`)).ticket.status, 'IN_PROGRESS');
   },
   async supportEmpty({ login }) {
-    rejects(await ticket(await login('customer01'), { body: '' }), 400, 'Nội dung không hợp lệ (tối đa 5000 ký tự).');
+    rejects(await ticket(await login('customer01'), { body: '' }), 400, 'Nội dung không hợp lệ (tối đa 4000 ký tự).');
   },
   async supportOtherApp({ login }) {
     const { a } = await draft(await login('customer01'));

@@ -176,8 +176,12 @@ function writeDocx({ workDir, outFile, coverTitle, date, lists, content, images,
   const front = [blocks[tocHeading].xml, fieldParagraph('TOC1', `TOC \\o "1-${tocLevels}" \\h \\z \\u`)];
   if (lists.includes('figures')) front.push(blocks[figuresHeading - 1].xml, blocks[figuresHeading].xml, fieldParagraph('TableofFigures', 'TOC \\h \\z \\c "Hình"'));
   if (lists.includes('tables')) front.push(blocks[tablesHeading - 1].xml, blocks[tablesHeading].xml, fieldParagraph('TableofFigures', 'TOC \\h \\z \\c "Bảng"'));
-  // The blocks before the first chapter close the front-matter section (page break, bookmark end, section break).
-  const sectionClose = blocks.slice(firstChapter - 3, firstChapter).map(b => b.xml);
+  // The text-free blocks before the first chapter close the front-matter section (page break, bookmark end, section break).
+  // Word may fold the end of the template's own table list into them, so their field marks are dropped.
+  let closeStart = firstChapter;
+  while (!text(blocks[closeStart - 1].xml).trim()) closeStart--;
+  const sectionClose = blocks.slice(closeStart, firstChapter).map(b => b.xml.replace(/<w:r(?: [^>]*)?>(?:(?!<\/w:r>)[\s\S])*?<w:fldChar [^>]*\/>(?:(?!<\/w:r>)[\s\S])*?<\/w:r>/g, ''));
+  if (!sectionClose.some(x => x.includes('<w:sectPr'))) throw new Error('front-matter section break not found');
   const finalSection = blocks.filter(b => b.kind === 'sectPr').map(b => b.xml);
   if (finalSection.length !== 1) throw new Error('expected one body sectPr');
 

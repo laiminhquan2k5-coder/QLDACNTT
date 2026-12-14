@@ -33,6 +33,11 @@ const typedProperty = (type, key) => generalProperty.includes(key) || (type === 
 const vietnamDay = (offsetDays = 0) => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(Date.now()+offsetDays*864e5));
 const realDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
 const mask = v => v == null ? v : String(v).replace(/.(?=.{3})/gu, '•');
+const limitedText = (value, max, title, fail, required = false) => {
+  const v = value ?? '';
+  if (typeof v !== 'string' || v.length > max || (required && !v.trim())) fail(400, `${title} không hợp lệ (tối đa ${max} ký tự).`);
+  return v;
+};
 const nextSteps = {ELIGIBLE:'Liên hệ chi nhánh ngân hàng để chuẩn bị bản gốc giấy tờ và nộp hồ sơ vay chính thức.',
   NOT_ELIGIBLE:'Xem lại phương án vay (số tiền vay, thời hạn, vốn tự có) hoặc liên hệ nhân viên tư vấn để được hỗ trợ.',
   NEED_MORE_INFORMATION:'Chuẩn bị thêm thông tin theo nhận xét của thẩm định viên và liên hệ ngân hàng để được hướng dẫn.'};
@@ -47,7 +52,7 @@ function sanitize(field, value, fail) {
   if (typeof value !== 'string' || value.trim().length > 500) fail(400, `Nội dung không hợp lệ: ${field}.`);
   const v = value.trim();
   if (!v) return null;
-  const choices = {marital:['SINGLE','MARRIED'],source:sources,method:['EMI']};
+  const choices = {marital:['SINGLE','MARRIED'],source:sources,method:['EMI'],kind:['LAND_HOUSE','APARTMENT','TOWNHOUSE','VILLA','OTHER']};
   if (choices[field] && !choices[field].includes(v)) fail(400, `Lựa chọn không hợp lệ: ${field}.`);
   return v;
 }
@@ -70,7 +75,7 @@ function validate(a, form, docs, items) {
       (p.expires && (p.expires<=day || p.expires<=p.issued))) errors.push('Kiểm tra ngày sinh, ngày cấp và ngày hết hạn CCCD.');
   if (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) errors.push('Email không hợp lệ.');
   if (p.phone && !/^\+?[0-9 ()-]{8,20}$/.test(p.phone)) errors.push('Số điện thoại không hợp lệ.');
-  if (form.loan.price != null && (+form.loan.amount > +form.loan.price || +form.loan.equity > +form.loan.price)) errors.push('Khoản vay và vốn tự có không được vượt giá nhà.');
+  if (form.loan.price != null && +form.loan.amount + +form.loan.equity > +form.loan.price) errors.push('Khoản vay và vốn tự có không được vượt giá nhà.');
   if (form.property.paid != null && form.property.contractValue != null && +form.property.paid > +form.property.contractValue) errors.push('Số tiền đã trả vượt giá trị hợp đồng.');
   return {isValid:!missingFields.length&&!missingDocuments.length&&!errors.length,missingFields,missingDocuments,errors};
 }
@@ -345,7 +350,7 @@ export async function applicationRoute(ctx) {
         const due=input.dueDate||null;
         if(due!==null&&(!realDate(due)||due<vietnamDay()||due>vietnamDay(90)))fail(400,'Hạn bổ sung phải là ngày hợp lệ trong vòng 90 ngày tới.');
         if(a.status==='RESUBMITTED'&&s?.status==='SUBMITTED')db.prepare("UPDATE supplements SET status='REJECTED' WHERE id=?").run(s.id);
-        db.prepare("INSERT INTO supplements(application_id,base_snapshot,status,items,note,at,due) VALUES(?,?,'OPEN',?,?,?,?)").run(id,snap.id,json(requested),String(input.note??'').slice(0,1000),now(),due);
+        db.prepare("INSERT INTO supplements(application_id,base_snapshot,status,items,note,at,due) VALUES(?,?,'OPEN',?,?,?,?)").run(id,snap.id,json(requested),limitedText(input.note,1000,'Hướng dẫn chung',fail),now(),due);
         if(a.status==='RESUBMITTED')change(a,'UNDER_REVIEW');
         change(a,'SUPPLEMENT_REQUIRED');
       }else if(action==='review'){
@@ -355,6 +360,7 @@ export async function applicationRoute(ctx) {
         if(!checks||typeof checks!=='object'||Array.isArray(checks)||Object.keys(checks).some(k=>!applicable.some(c=>c.code===k)||!['PASSED','FAILED','NOT_APPLICABLE'].includes(checks[k]))) fail(400,'Checklist thẩm định không hợp lệ.');
         if(applicable.some(c=>c.required&&!['PASSED','FAILED'].includes(checks[c.code])))fail(400,'Cần kiểm tra tất cả tài liệu bắt buộc.');
         if(!['ELIGIBLE','NOT_ELIGIBLE','NEED_MORE_INFORMATION'].includes(input.outcome))fail(400,'Kết quả thẩm định không hợp lệ.');
+        const note=limitedText(input.note,1500,'Nhận xét chung',fail,true), overrideReason=limitedText(input.overrideReason,1500,'Căn cứ',fail);
         const p=JSON.parse(precheck(snap).payload), expected={PASSED:'ELIGIBLE',FAILED:'NOT_ELIGIBLE',INCOMPLETE:'NEED_MORE_INFORMATION'}[p.outcome];
         if(input.outcome!==expected && (typeof input.overrideReason!=='string'||!input.overrideReason.trim()))fail(400,'Cần căn cứ nếu khác kết quả hệ thống.');
         if(input.outcome==='ELIGIBLE'&&applicable.some(c=>c.required&&checks[c.code]==='FAILED'))fail(400,'Không thể kết luận đạt khi giấy tờ bắt buộc không đạt.');
@@ -362,7 +368,7 @@ export async function applicationRoute(ctx) {
         if(!given||typeof given!=='object'||Array.isArray(given)||Object.keys(given).some(k=>!Object.hasOwn(areas,k)))fail(400,'Phiếu đánh giá chuyên môn không hợp lệ.');
         const before=r?JSON.parse(r.payload).areas??{}:{};
         const scored=Object.fromEntries(Object.entries(areas).map(([key,title])=>{
-          const status=given[key]?.status??'NOT_CHECKED', note=String(given[key]?.note??'').trim().slice(0,1000);
+          const status=given[key]?.status??'NOT_CHECKED', note=limitedText(given[key]?.note,1000,`Nhận xét mục ${title}`,fail).trim();
           if(!areaStates.includes(status))fail(400,`Trạng thái không hợp lệ ở mục ${title}.`);
           if(['FAILED','NEED_MORE'].includes(status)&&!note)fail(400,`Cần ghi nhận xét cho mục ${title}.`);
           const old=before[key];
@@ -372,7 +378,7 @@ export async function applicationRoute(ctx) {
         const appraised=input.appraisedValue==null||input.appraisedValue===''?null:String(input.appraisedValue);
         if(appraised!==null&&(!/^\d{1,13}(\.\d{1,2})?$/.test(appraised)||!(+appraised>0)))fail(400,'Giá trị tài sản thẩm định không hợp lệ.');
         const payload=json({checks,areas:scored,appraisedValue:appraised,appraisedLtv:appraised&&percent(JSON.parse(snap.payload).loan.amount,appraised),
-          outcome:input.outcome,note:String(input.note??'').slice(0,1500),overrideReason:String(input.overrideReason??'').slice(0,1500)});
+          outcome:input.outcome,note,overrideReason});
         db.prepare('INSERT INTO reviews(application_id,snapshot_id,appraiser_id,payload,at) VALUES(?,?,?,?,?) ON CONFLICT(application_id) DO UPDATE SET snapshot_id=excluded.snapshot_id,appraiser_id=excluded.appraiser_id,payload=excluded.payload,at=excluded.at').run(id,snap.id,actor,payload,now());
         for(const [key,value] of Object.entries(checks)) if(value!=='NOT_APPLICABLE') db.prepare('UPDATE documents SET status=? WHERE application_id=? AND code=? AND current=1').run(value==='PASSED'?'VALID':'INVALID',id,key);
         if(a.status==='RESUBMITTED'){

@@ -72,6 +72,7 @@ export function assess({ personal = {}, loan = {}, finance = {}, property = {} }
     checks.some(c => c.outcome === 'FAILED') ? 'FAILED' : 'PASSED';
   const limits = term?.gt(0) && loan.method === 'EMI' ? {
     ltv: calc(v => v.times(criteria.ltv).div(100), value),
+    price: calc(pr => pr.times(new D(100).minus(criteria.equity)).div(100), price),
     dti: calc((i, d) => principalFor(i.times(criteria.dti).div(100).minus(d), term, r), income, debt),
     cashflow: calc(a => principalFor(a.minus(criteria.cashflow), term, r), available),
     dsr: dsrChecked ? calc((b, d) => principalFor(b.times(criteria.dsr).div(100).minus(d), term, r), dsrBase, debt) : null,
