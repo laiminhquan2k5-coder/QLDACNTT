@@ -6,6 +6,7 @@ const meta = require('./spec/meta.cjs');
 
 const groups = ['common', 'customer', 'appraiser', 'admin'].map(k => require(`./spec/${k}.cjs`));
 const GROUP_TITLE = { common: 'Chức năng dùng chung', customer: 'Chức năng Khách hàng', appraiser: 'Chức năng Nhân viên thẩm định', admin: 'Chức năng Quản trị viên' };
+const SUPPORT_REQS = ['R07', 'R11.1', 'R11.2', 'R13'];
 const LOGO = path.join(__dirname, 'logo.jpeg');
 // Same values as the cover of the PTTKHT template.
 const COVER = {
@@ -156,7 +157,7 @@ function addFunctionSheet(wb, code, func) {
       const code = `TC${String(++n).padStart(2, '0')}`;
       styleRow(list.addRow([code, `${f.title} (${f.req})`, '', '', '']), 5, { bold: true });
       const { listed, count } = addFunctionSheet(wb, code, f);
-      const tester = meta.test.testerByFunction[f.title] ?? meta.test.testers[f.req === 'R20' ? 'support' : g.key];
+      const tester = meta.test.testerByFunction[f.title] ?? meta.test.testers[SUPPORT_REQS.includes(f.req) ? 'support' : g.key];
       for (const [id, content, status] of listed) {
         const r = list.addRow([id, '', content, tester, status]);
         styleRow(r, 5);

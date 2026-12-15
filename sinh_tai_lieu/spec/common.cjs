@@ -8,7 +8,7 @@ module.exports = {
   diagram: { file: 'uc_srs_dung_chung', actor: 'Người dùng', title: 'Xác thực người dùng' },
   funcs: [
     {
-      key: 'login', title: 'Đăng nhập', req: 'R02, R03',
+      key: 'login', title: 'Đăng nhập', req: 'R01.1',
       actor: 'Khách hàng, Nhân viên thẩm định, Quản trị viên',
       desc: 'Người dùng đăng nhập vào HousingLoanChecker bằng tài khoản được cấp để sử dụng các chức năng theo vai trò.',
       trigger: 'Người dùng truy cập địa chỉ của hệ thống khi chưa đăng nhập',
@@ -63,7 +63,7 @@ module.exports = {
       ],
     },
     {
-      key: 'logout', title: 'Đăng xuất', req: 'R02',
+      key: 'logout', title: 'Đăng xuất', req: 'R01.2',
       actor: 'Khách hàng, Nhân viên thẩm định, Quản trị viên',
       desc: 'Người dùng kết thúc phiên làm việc trên hệ thống.',
       trigger: 'Click button Đăng xuất ở cuối thanh điều hướng',

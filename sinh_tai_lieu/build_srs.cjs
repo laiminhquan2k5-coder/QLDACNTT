@@ -37,7 +37,8 @@ function srsGroup(group, { sections, diagramTitle, ...overrides }) {
 function mergedSection(section, funcs) {
   return {
     ...section,
-    req: [...new Set(funcs.flatMap(f => f.req.split(', ')))].sort().join(', '),
+    // A merged section stands for a whole requirement, so it shows R03 rather than R03.1 to R03.7.
+    req: [...new Set(funcs.flatMap(f => f.req.split(', ').map(code => code.split('.')[0])))].sort().join(', '),
     rules: [...new Set(funcs.flatMap(f => f.rules))],
     shots: funcs.flatMap(f => f.shots),
     screens: funcs.map(f => ({ title: f.title, fields: f.fields })),

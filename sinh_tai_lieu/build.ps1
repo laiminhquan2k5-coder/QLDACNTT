@@ -1,7 +1,7 @@
 ﻿# Rebuilds the SRS, the user guide and the test workbook into the submission folder, with their PDFs in the project folder.
 # Needs Node.js, Word, Excel and the draw.io desktop app. Usage: powershell -File build.ps1 [-OutDir <pdf folder>] [-DocsDir <docx and xlsx folder>]
 #
-# Inputs that come from running the app are kept in this folder and refreshed by hand (<app> is ..\BTL_QLDA-main\BTL_QLDA-main):
+# Inputs that come from running the app are kept in this folder and refreshed by hand (<app> is ..\APP- Mở ứng dụng\BTL_QLDA-main-Mở ứng dụng):
 #   node run_api.mjs <app> api_results.json             results of the API test cases
 #   node run_ui.mjs <app> targets.json ui_results.json  results of the UI test cases
 #   node shots.mjs <app> shots targets.json             screenshots
@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $OutDir = (Resolve-Path $OutDir).Path
 $DocsDir = (Resolve-Path $DocsDir).Path
 $project = Split-Path $PSScriptRoot
-$app = Join-Path $project 'BTL_QLDA-main\BTL_QLDA-main'
+$app = Join-Path $project 'APP- Mở ứng dụng\BTL_QLDA-main-Mở ứng dụng'
 $work = Join-Path $env:TEMP 'qldacntt_build'
 New-Item -ItemType Directory -Force $work | Out-Null
 Push-Location $PSScriptRoot

@@ -11,7 +11,7 @@ module.exports = {
   diagram: { file: 'uc_srs_tham_dinh', actor: A, title: 'Chức năng nhân viên thẩm định' },
   funcs: [
     {
-      key: 'claim', title: 'Tiếp nhận hồ sơ', req: 'R09',
+      key: 'claim', title: 'Tiếp nhận hồ sơ', req: 'R08.1',
       actor: A,
       desc: 'Nhân viên thẩm định nhận một hồ sơ trong hàng đợi để trở thành người phụ trách hồ sơ đó.',
       trigger: 'Click mục Hàng đợi tiếp nhận trên thanh điều hướng',
@@ -59,7 +59,7 @@ module.exports = {
       ],
     },
     {
-      key: 'documents', title: 'Kiểm tra tính đầy đủ của hồ sơ', req: 'R10',
+      key: 'documents', title: 'Kiểm tra tính đầy đủ của hồ sơ', req: 'R08.2',
       actor: A,
       desc: 'Nhân viên thẩm định xem từng giấy tờ khách hàng đã tải và ghi kết quả Đạt, Không đạt hoặc Không áp dụng.',
       trigger: 'Click button Mở phiếu đánh giá hoặc chọn thẻ Thẩm định của hồ sơ',
@@ -108,7 +108,7 @@ module.exports = {
       ],
     },
     {
-      key: 'legal', title: 'Đánh giá pháp lý và giá trị tài sản bảo đảm', req: 'R11',
+      key: 'legal', title: 'Đánh giá pháp lý và giá trị tài sản bảo đảm', req: 'R08.3',
       actor: A,
       desc: 'Nhân viên thẩm định chấm các mục pháp lý khách hàng, pháp lý tài sản bảo đảm và giá trị tài sản, nhập giá trị tài sản theo thẩm định để hệ thống tính lại LTV.',
       trigger: 'Ở thẻ Thẩm định, chuyển đến bước 2 Đánh giá chuyên môn và bước 3 Giá trị tài sản bảo đảm',
@@ -156,7 +156,7 @@ module.exports = {
       ],
     },
     {
-      key: 'finance', title: 'Đánh giá năng lực tài chính', req: 'R13',
+      key: 'finance', title: 'Đánh giá năng lực tài chính', req: 'R08.4',
       actor: A,
       desc: 'Nhân viên thẩm định xem chỉ số tài chính hệ thống đã tính khi khách hàng nộp hồ sơ và ghi nhận đánh giá mục Năng lực tài chính.',
       trigger: 'Chọn thẻ Kết quả sơ bộ của hồ sơ đang thẩm định',
@@ -197,7 +197,7 @@ module.exports = {
       ],
     },
     {
-      key: 'conclude', title: 'Ghi nhận và xác nhận kết quả thẩm định', req: 'R12',
+      key: 'conclude', title: 'Ghi nhận và xác nhận kết quả thẩm định', req: 'R08.5',
       actor: A,
       desc: 'Nhân viên thẩm định chọn kết luận tiền thẩm định, ghi nhận xét, sau đó xác nhận để khóa phiếu đánh giá.',
       trigger: 'Ở thẻ Thẩm định, chuyển đến bước 4 Kết luận',
@@ -251,7 +251,7 @@ module.exports = {
       ],
     },
     {
-      key: 'supplement', title: 'Yêu cầu khách hàng bổ sung hồ sơ', req: 'R10',
+      key: 'supplement', title: 'Yêu cầu bổ sung hồ sơ', req: 'R09',
       actor: A,
       desc: 'Nhân viên thẩm định chọn đúng các trường hoặc giấy tờ cần khách hàng sửa, ghi lý do và hạn bổ sung, sau đó kiểm tra lại phần khách hàng đã nộp bổ sung.',
       trigger: 'Ở thẻ Thẩm định, điền khung Yêu cầu khách hàng bổ sung',
@@ -306,7 +306,7 @@ module.exports = {
       ],
     },
     {
-      key: 'publish', title: 'Phát hành báo cáo tiền thẩm định', req: 'R19',
+      key: 'publish', title: 'Phát hành báo cáo', req: 'R10',
       actor: A,
       desc: 'Nhân viên thẩm định phát hành báo cáo PDF của hồ sơ đã xác nhận kết quả để gửi cho khách hàng.',
       trigger: 'Click button Phát hành báo cáo ở hồ sơ Chờ tổng hợp báo cáo',
@@ -353,7 +353,7 @@ module.exports = {
       ],
     },
     {
-      key: 'support', title: 'Xử lý yêu cầu hỗ trợ khách hàng', req: 'R20',
+      key: 'support', title: 'Xử lý yêu cầu hỗ trợ khách hàng', req: 'R11.1',
       actor: A,
       desc: 'Nhân viên thẩm định nhận yêu cầu hỗ trợ, trả lời khách hàng, ghi chú nội bộ, chờ khách hàng phản hồi và đánh dấu đã giải quyết.',
       trigger: 'Click mục Yêu cầu hỗ trợ trên thanh điều hướng',
@@ -414,7 +414,7 @@ module.exports = {
       ],
     },
     {
-      key: 'forward', title: 'Chuyển lỗi kỹ thuật cho quản trị viên', req: 'R20',
+      key: 'forward', title: 'Chuyển lỗi kỹ thuật cho quản trị viên', req: 'R11.2',
       actor: A,
       desc: 'Nhân viên thẩm định chuyển câu hỏi về sự cố kỹ thuật cho quản trị viên và chỉ chia sẻ phần nội dung tối thiểu cần thiết.',
       trigger: 'Ở chi tiết yêu cầu hỗ trợ, điền khung Chuyển lỗi kỹ thuật cho quản trị viên',

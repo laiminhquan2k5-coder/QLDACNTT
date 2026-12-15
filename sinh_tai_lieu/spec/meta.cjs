@@ -93,7 +93,7 @@ module.exports = {
   test: {
     coverTitle: 'TÀI LIỆU: KỊCH BẢN KIỂM THỬ CHỨC NĂNG',
     version: 'PHIÊN BẢN TÀI LIỆU: 1.0',
-    testers: { common: 'Lại Minh Quân', customer: 'Phạm Hà Thu', appraiser: 'Lại Minh Quân', admin: 'Ngô Quang Mạnh', support: 'Phùng Gia Bảo' },
+    testers: { common: 'Lại Minh Quân', customer: 'Lại Minh Quân', appraiser: 'Lại Minh Quân', admin: 'Phùng Gia Bảo', support: 'Phùng Gia Bảo' },
     // Đỗ Phương Dung kiểm thử các chức năng đơn giản, chủ yếu là xem và tra cứu.
     testerByFunction: Object.fromEntries([
       'Đăng xuất', 'Theo dõi trạng thái hồ sơ', 'Xem kết quả tiền thẩm định và tải báo cáo',

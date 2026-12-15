@@ -57,8 +57,8 @@ module.exports = {
           ['8c', 'Hồ sơ đã chuyển trạng thái khác', 'Không thể thực hiện ở trạng thái hiện tại.'],
         ],
       },
-      { keys: ['precheck'], title: 'Xem đánh giá sơ bộ' },
-      { keys: ['resubmit'], title: 'Bổ sung hồ sơ' },
+      { keys: ['precheck'] },
+      { keys: ['resubmit'] },
       {
         keys: ['track', 'report'],
         title: 'Theo dõi và nhận kết quả',
@@ -131,8 +131,8 @@ module.exports = {
           ['10b', 'Còn mục chuyên môn Chưa kiểm tra', 'Cần đánh giá đủ 5 mục chuyên môn trước khi xác nhận kết quả.'],
         ],
       },
-      { keys: ['supplement'], title: 'Yêu cầu bổ sung hồ sơ' },
-      { keys: ['publish'], title: 'Phát hành báo cáo' },
+      { keys: ['supplement'] },
+      { keys: ['publish'] },
       {
         keys: ['support', 'forward'],
         title: 'Xử lý yêu cầu hỗ trợ',
@@ -241,7 +241,7 @@ module.exports = {
           ['7a', 'Gửi yêu cầu sửa hoặc thao tác trên hồ sơ', 'Quản trị viên chỉ được xem hồ sơ.'],
         ],
       },
-      { keys: ['forwarded'], title: 'Phản hồi hỗ trợ kỹ thuật' },
+      { keys: ['forwarded'] },
       {
         keys: ['dashboard', 'audit'],
         title: 'Giám sát hệ thống và nhật ký',

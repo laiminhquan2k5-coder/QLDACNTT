@@ -9,7 +9,7 @@ module.exports = {
   diagram: { file: 'uc_srs_quan_tri', actor: A, title: 'Chức năng quản trị' },
   funcs: [
     {
-      key: 'createUser', title: 'Tạo tài khoản nhân viên', req: 'R01',
+      key: 'createUser', title: 'Thêm tài khoản', req: 'R02.2',
       actor: A,
       desc: 'Quản trị viên cấp tài khoản cho nhân viên thẩm định hoặc quản trị viên mới.',
       trigger: 'Ở mục Tài khoản, click button Tạo tài khoản',
@@ -58,7 +58,7 @@ module.exports = {
       ],
     },
     {
-      key: 'users', title: 'Quản lý tài khoản người dùng', req: 'R14',
+      key: 'users', title: 'Xem, sửa và khóa/mở khóa tài khoản', req: 'R02.1, R02.3, R02.4',
       actor: A,
       desc: 'Quản trị viên tìm kiếm tài khoản, sửa họ tên và vai trò của nhân viên, khóa hoặc mở khóa quyền truy cập.',
       trigger: 'Click mục Tài khoản trên thanh điều hướng',
@@ -113,7 +113,7 @@ module.exports = {
       ],
     },
     {
-      key: 'permissions', title: 'Phân quyền theo vai trò và theo tài khoản', req: 'R14',
+      key: 'permissions', title: 'Phân quyền theo vai trò và theo tài khoản', req: 'R02.5',
       actor: A,
       desc: 'Quản trị viên cấp chức năng cho từng vai trò qua ma trận phân quyền, và cấp thêm hoặc bớt quyền cho một tài khoản nhân viên cụ thể.',
       trigger: 'Click mục Phân quyền, hoặc click Quyền ở một tài khoản',
@@ -167,7 +167,7 @@ module.exports = {
       ],
     },
     {
-      key: 'audit', title: 'Tra cứu nhật ký hệ thống', req: 'R14',
+      key: 'audit', title: 'Tra cứu nhật ký hệ thống', req: 'R14.2',
       actor: A,
       desc: 'Quản trị viên tra cứu các sự kiện đăng nhập, quản trị và nghiệp vụ đã được ghi nhận.',
       trigger: 'Click mục Nhật ký hệ thống, hoặc click Hoạt động ở một tài khoản',
@@ -210,7 +210,7 @@ module.exports = {
       ],
     },
     {
-      key: 'loanTypes', title: 'Quản lý loại hồ sơ', req: 'R15',
+      key: 'loanTypes', title: 'Quản lý loại hồ sơ', req: 'R12.1',
       actor: A,
       desc: 'Quản trị viên đặt tên, mô tả và bật hoặc tắt việc nhận hồ sơ mới cho từng loại hồ sơ.',
       trigger: 'Click mục Loại hồ sơ, click Sửa ở một loại',
@@ -255,7 +255,7 @@ module.exports = {
       ],
     },
     {
-      key: 'checklist', title: 'Quản lý checklist giấy tờ', req: 'R16',
+      key: 'checklist', title: 'Quản lý checklist giấy tờ', req: 'R12.2',
       actor: A,
       desc: 'Quản trị viên thêm, sửa và ngừng sử dụng các giấy tờ khách hàng phải nộp, theo loại hồ sơ và hoàn cảnh của khách hàng.',
       trigger: 'Click mục Checklist giấy tờ',
@@ -308,7 +308,7 @@ module.exports = {
       ],
     },
     {
-      key: 'criteria', title: 'Quản lý bộ tiêu chí đánh giá', req: 'R17',
+      key: 'criteria', title: 'Quản lý bộ tiêu chí đánh giá', req: 'R12.3',
       actor: A,
       desc: 'Quản trị viên cấu hình các ngưỡng dùng để đánh giá năng lực tài chính sơ bộ.',
       trigger: 'Click mục Bộ tiêu chí',
@@ -361,7 +361,7 @@ module.exports = {
       ],
     },
     {
-      key: 'applications', title: 'Xem xét hồ sơ và kết quả sơ bộ', req: 'R18',
+      key: 'applications', title: 'Xem xét hồ sơ và kết quả sơ bộ', req: 'R12.4',
       actor: A,
       desc: 'Quản trị viên xem toàn bộ hồ sơ, kết quả sơ bộ, kết quả thẩm định và báo cáo ở chế độ chỉ đọc để giám sát quy trình.',
       trigger: 'Click mục Hồ sơ vay trên thanh điều hướng',
@@ -404,7 +404,7 @@ module.exports = {
       ],
     },
     {
-      key: 'dashboard', title: 'Xem tổng quan và thống kê', req: 'R19',
+      key: 'dashboard', title: 'Xem tổng quan và thống kê', req: 'R14.1',
       actor: A,
       desc: 'Quản trị viên xem số liệu tài khoản, số hồ sơ theo trạng thái và hoạt động gần đây trên trang tổng quan.',
       trigger: 'Đăng nhập hoặc click mục Tổng quan',
@@ -445,7 +445,7 @@ module.exports = {
       ],
     },
     {
-      key: 'forwarded', title: 'Phản hồi câu hỏi kỹ thuật được chuyển tiếp', req: 'R20',
+      key: 'forwarded', title: 'Phản hồi hỗ trợ kỹ thuật', req: 'R13',
       actor: A,
       desc: 'Quản trị viên đọc phần nội dung được nhân viên thẩm định chia sẻ và gửi phản hồi nội bộ.',
       trigger: 'Click mục Hỗ trợ kỹ thuật',

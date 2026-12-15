@@ -28,7 +28,7 @@ module.exports = {
   diagram: { file: 'uc_srs_khach_hang', actor: 'Khách hàng', title: 'Chức năng khách hàng' },
   funcs: [
     {
-      key: 'create', title: 'Tạo hồ sơ và chọn loại hồ sơ', req: 'R04',
+      key: 'create', title: 'Tạo hồ sơ và chọn loại hồ sơ', req: 'R03.1',
       actor: 'Khách hàng',
       desc: 'Khách hàng chọn loại hồ sơ vay mua nhà để hệ thống tạo hồ sơ nháp và danh mục giấy tờ tương ứng.',
       trigger: 'Click mục Tạo hồ sơ vay trên thanh điều hướng',
@@ -73,7 +73,7 @@ module.exports = {
       ],
     },
     {
-      key: 'personal', title: 'Nhập thông tin cá nhân', req: 'R04',
+      key: 'personal', title: 'Nhập thông tin cá nhân', req: 'R03.2',
       actor: 'Khách hàng',
       desc: 'Khách hàng khai báo thông tin định danh, liên hệ, hôn nhân và nghề nghiệp ở bước 2 của hồ sơ.',
       trigger: 'Mở hồ sơ nháp, chọn thẻ Thông tin cá nhân',
@@ -131,7 +131,7 @@ module.exports = {
       ],
     },
     {
-      key: 'loan', title: 'Nhập thông tin khoản vay', req: 'R05',
+      key: 'loan', title: 'Nhập thông tin khoản vay', req: 'R03.3',
       actor: 'Khách hàng',
       desc: 'Khách hàng khai báo phương án vay gồm số tiền vay, giá mua nhà, vốn tự có, thời hạn, mục đích và phương thức trả nợ.',
       trigger: 'Mở hồ sơ nháp, chọn thẻ Khoản vay',
@@ -179,7 +179,7 @@ module.exports = {
       ],
     },
     {
-      key: 'finance', title: 'Nhập thông tin năng lực tài chính', req: 'R07',
+      key: 'finance', title: 'Nhập thông tin năng lực tài chính', req: 'R03.4',
       actor: 'Khách hàng',
       desc: 'Khách hàng khai báo nguồn thu nhập, thu nhập, chi phí và nghĩa vụ nợ ở bước 3 để hệ thống đánh giá khả năng trả nợ.',
       trigger: 'Mở hồ sơ nháp, chọn thẻ Tài chính',
@@ -223,7 +223,7 @@ module.exports = {
       ],
     },
     {
-      key: 'property', title: 'Nhập thông tin tài sản bảo đảm', req: 'R06',
+      key: 'property', title: 'Nhập thông tin tài sản bảo đảm', req: 'R03.5',
       actor: 'Khách hàng',
       desc: 'Khách hàng khai báo tài sản bảo đảm ở bước 4. Các trường pháp lý thay đổi theo loại hồ sơ đã chọn.',
       trigger: 'Mở hồ sơ nháp, chọn thẻ Tài sản',
@@ -276,7 +276,7 @@ module.exports = {
       ],
     },
     {
-      key: 'documents', title: 'Tải lên giấy tờ', req: 'R04',
+      key: 'documents', title: 'Tải lên giấy tờ', req: 'R03.6',
       actor: 'Khách hàng',
       desc: 'Khách hàng tải lên các giấy tờ theo danh mục mà hệ thống xác định từ loại hồ sơ, tình trạng hôn nhân và nguồn thu nhập.',
       trigger: 'Mở hồ sơ nháp, chọn thẻ Giấy tờ',
@@ -330,7 +330,7 @@ module.exports = {
       ],
     },
     {
-      key: 'submit', title: 'Kiểm tra và nộp hồ sơ', req: 'R10',
+      key: 'submit', title: 'Kiểm tra và nộp hồ sơ', req: 'R03.7',
       actor: 'Khách hàng',
       desc: 'Khách hàng kiểm tra tính đầy đủ của hồ sơ rồi nộp để hệ thống tự động đánh giá năng lực tài chính sơ bộ.',
       trigger: 'Chọn thẻ Kiểm tra và nộp của hồ sơ nháp',
@@ -381,7 +381,7 @@ module.exports = {
       ],
     },
     {
-      key: 'precheck', title: 'Xem kết quả đánh giá sơ bộ', req: 'R13',
+      key: 'precheck', title: 'Xem đánh giá sơ bộ', req: 'R04',
       actor: 'Khách hàng',
       desc: 'Khách hàng xem các chỉ số tài chính, kết quả đối chiếu tiêu chí, gợi ý hạn mức và lịch trả nợ dự kiến, rồi quyết định chuyển hồ sơ cho nhân viên thẩm định hoặc điều chỉnh hồ sơ.',
       trigger: 'Mở hồ sơ đã nộp, chọn thẻ Kết quả sơ bộ hoặc Tổng quan',
@@ -430,7 +430,7 @@ module.exports = {
       ],
     },
     {
-      key: 'resubmit', title: 'Bổ sung hồ sơ theo yêu cầu', req: 'R08',
+      key: 'resubmit', title: 'Bổ sung hồ sơ', req: 'R05',
       actor: 'Khách hàng',
       desc: 'Khách hàng sửa đúng các trường và tải lại đúng các giấy tờ mà nhân viên thẩm định yêu cầu, sau đó nộp bổ sung.',
       trigger: 'Mở hồ sơ ở trạng thái Cần bổ sung theo yêu cầu thẩm định',
@@ -477,7 +477,7 @@ module.exports = {
       ],
     },
     {
-      key: 'track', title: 'Theo dõi trạng thái hồ sơ', req: 'R08',
+      key: 'track', title: 'Theo dõi trạng thái hồ sơ', req: 'R06.1',
       actor: 'Khách hàng',
       desc: 'Khách hàng xem danh sách hồ sơ, tìm kiếm, lọc và xem tiến trình cùng lịch sử trạng thái của từng hồ sơ.',
       trigger: 'Click mục Hồ sơ của tôi hoặc mục Tổng quan',
@@ -524,7 +524,7 @@ module.exports = {
       ],
     },
     {
-      key: 'report', title: 'Xem kết quả tiền thẩm định và tải báo cáo', req: 'R19',
+      key: 'report', title: 'Xem kết quả tiền thẩm định và tải báo cáo', req: 'R06.2',
       actor: 'Khách hàng',
       desc: 'Khách hàng xem kết luận của nhân viên thẩm định, hướng dẫn bước tiếp theo và tải báo cáo tiền thẩm định dạng PDF.',
       trigger: 'Click button Xem báo cáo của hồ sơ',
@@ -566,7 +566,7 @@ module.exports = {
       ],
     },
     {
-      key: 'support', title: 'Gửi yêu cầu hỗ trợ', req: 'R20',
+      key: 'support', title: 'Gửi yêu cầu hỗ trợ', req: 'R07',
       actor: 'Khách hàng',
       desc: 'Khách hàng gửi câu hỏi về quy trình, giấy tờ, chỉ số hay sự cố kỹ thuật, trao đổi với nhân viên thẩm định và mở lại yêu cầu khi cần.',
       trigger: 'Click mục Hỗ trợ khách hàng, sau đó click button Gửi yêu cầu',
