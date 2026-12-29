@@ -33,15 +33,20 @@ Với cơ sở dữ liệu tạo từ bản cũ, máy chủ chuyển các tài k
 | `HLC_DATA_DIR` | `data/` | Thư mục chứa cơ sở dữ liệu |
 | `HLC_DEMO_PASSWORD` | Mật khẩu demo ở trên | Dùng khi khởi tạo tài khoản trong cơ sở dữ liệu mới |
 | `HLC_SEED_SAMPLES` | `1` | Đặt `0` để không tạo hồ sơ và phiếu mẫu; vẫn tạo tài khoản demo |
+
 ## Lý giải về dự án
+
+Hồ sơ vay mua nhà có giá trị lớn, thời hạn dài và cần nhiều loại giấy tờ. Khi tiền thẩm định thủ công, thông tin dễ thiếu hoặc sai lệch, khách hàng phải bổ sung nhiều lần và nhân viên mất thời gian tổng hợp số liệu.
+
+HousingLoanChecker chuẩn hóa biểu mẫu và danh mục giấy tờ, tự tính các chỉ số tài chính theo cùng một bộ tiêu chí và ghi lại mọi bước xử lý. Nhờ vậy khách hàng biết sớm hồ sơ còn thiếu gì, còn nhân viên thẩm định tập trung vào phần đánh giá chuyên môn.
 
 ## Các chức năng của người dùng
 
-Khách hàng: đăng nhập qua ngân hàng; chọn loại hồ sơ và nhập thông tin cơ bản; nhập thông tin khoản vay; nhập thông tin tài sản bảo đảm; nhập thông tin năng lực tài chính; theo dõi trạng thái hồ sơ; gửi câu hỏi và xem phản hồi.
+Khách hàng: đăng nhập bằng tài khoản được cấp; chọn loại hồ sơ và nhập thông tin cơ bản; nhập thông tin khoản vay; nhập thông tin tài sản bảo đảm; nhập thông tin năng lực tài chính; theo dõi trạng thái hồ sơ; gửi câu hỏi và xem phản hồi.
 
-Nhân viên thẩm định hồ sơ: đăng nhập; hỗ trợ nhập thông tin hồ sơ; theo dõi hồ sơ; quản lý trạng thái hồ sơ; kiểm tra tính đầy đủ của hồ sơ; đánh giá pháp lý tài sản bảo đảm; đánh giá năng lực tài chính; ghi nhận kết quả thẩm định; yêu cầu bổ sung hồ sơ; tiếp nhận và trả lời câu hỏi của khách hàng, trong đó câu hỏi gắn với hồ sơ đang thẩm định tự chuyển cho người thẩm định hồ sơ đó, còn lỗi kỹ thuật thì chuyển cho quản trị viên.
+Nhân viên thẩm định hồ sơ: đăng nhập; theo dõi hồ sơ; quản lý trạng thái hồ sơ; kiểm tra tính đầy đủ của hồ sơ; đánh giá pháp lý tài sản bảo đảm; đánh giá năng lực tài chính; ghi nhận kết quả thẩm định; yêu cầu bổ sung hồ sơ; tiếp nhận và trả lời câu hỏi của khách hàng, trong đó câu hỏi gắn với hồ sơ đang thẩm định tự chuyển cho người thẩm định hồ sơ đó, còn lỗi kỹ thuật thì chuyển cho quản trị viên.
 
-Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét và phê duyệt sơ bộ; quản lý người dùng; phân quyền theo vai trò và phân quyền riêng cho từng tài khoản nhân viên; tra cứu hoạt động của từng tài khoản nhân viên; quản lý loại hồ sơ; quản lý checklist hồ sơ; quản lý tiêu chí đánh giá; xem báo cáo.
+Quản trị viên: đăng nhập; theo dõi hồ sơ; xem xét hồ sơ và kết quả sơ bộ; quản lý người dùng; phân quyền theo vai trò và phân quyền riêng cho từng tài khoản nhân viên; tra cứu hoạt động của từng tài khoản nhân viên; quản lý loại hồ sơ; quản lý checklist hồ sơ; quản lý tiêu chí đánh giá; xem báo cáo.
 
 Giao diện là HTML/CSS/JavaScript trong `public/`. `server.mjs` phục vụ giao diện, xác thực và quản trị; `applications.mjs` xử lý hồ sơ và PDF; `finance.mjs` tính chỉ số bằng số thập phân; `support.mjs` xử lý phiếu hỗ trợ khách hàng. `schema.sql` và các bảng hỗ trợ khởi tạo SQLite tại chỗ. API chính gồm `/api/login`, `/api/me`, `/api/applications`, `/api/support` và `/api/admin`; mã nguồn là tham chiếu cho cấu trúc dữ liệu của các thao tác con.
 
@@ -62,4 +67,4 @@ Nếu chưa tải Chromium của Playwright, có thể dùng trình duyệt đã
 
 - Đây là prototype chạy local, dùng SQLite và kiểm soát truy cập ở máy chủ thay cho PostgreSQL/Supabase, RLS và private buckets. Thiết kế hiện tại không triển khai nguyên vẹn schema 32 bảng, ERD và bộ migrations PostgreSQL trong tài liệu.
 - Cấu hình ngưỡng đã có phiên bản. Loại hồ sơ và checklist giấy tờ chỉnh được nhưng chưa lưu theo phiên bản. Quyền chỉnh được theo vai trò và riêng cho từng tài khoản nhân viên, máy chủ kiểm tra ngay, nhưng phạm vi dữ liệu vẫn cố định theo vai trò. Dữ liệu khai báo của hồ sơ vẫn lưu dạng JSON trong SQLite thay vì tách thành từng bảng như thiết kế. Kiểm tra hợp lệ tệp theo kích thước và định dạng không thay thế quy trình quét mã độc trước khi triển khai thật.
-- Chưa nghiệm thu toàn bộ 48 ca trong PDF, độ sẵn sàng hoặc tương thích trên Firefox và Safari. Các lần đăng nhập từ cùng một địa chỉ IP được xử lý lần lượt để giữ đúng giới hạn 20 lần sai mỗi phút, nên nhiều người dùng chung một địa chỉ đăng nhập cùng lúc sẽ phải chờ nhau. Không kết nối CIC/Core Banking/VNeID và không gửi SMS/email thật.
+- Chưa kiểm tra độ sẵn sàng và khả năng tương thích trên Firefox và Safari. Các lần đăng nhập từ cùng một địa chỉ IP được xử lý lần lượt để giữ đúng giới hạn 20 lần sai mỗi phút, nên nhiều người dùng chung một địa chỉ đăng nhập cùng lúc sẽ phải chờ nhau. Không kết nối CIC/Core Banking/VNeID và không gửi SMS/email thật.
