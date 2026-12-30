@@ -36,9 +36,7 @@ Với cơ sở dữ liệu tạo từ bản cũ, máy chủ chuyển các tài k
 
 ## Lý giải về dự án
 
-Hồ sơ vay mua nhà có giá trị lớn, thời hạn dài và cần nhiều loại giấy tờ. Khi tiền thẩm định thủ công, thông tin dễ thiếu hoặc sai lệch, khách hàng phải bổ sung nhiều lần và nhân viên mất thời gian tổng hợp số liệu.
-
-HousingLoanChecker chuẩn hóa biểu mẫu và danh mục giấy tờ, tự tính các chỉ số tài chính theo cùng một bộ tiêu chí và ghi lại mọi bước xử lý. Nhờ vậy khách hàng biết sớm hồ sơ còn thiếu gì, còn nhân viên thẩm định tập trung vào phần đánh giá chuyên môn.
+Tiền thẩm định thủ công khiến khách hàng phải bổ sung hồ sơ nhiều lần và nhân viên mất thời gian tổng hợp số liệu. Ứng dụng báo giấy tờ còn thiếu ngay khi nộp và tính chỉ số tài chính theo cùng một bộ tiêu chí.
 
 ## Các chức năng của người dùng
 
